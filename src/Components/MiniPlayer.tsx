@@ -15,7 +15,7 @@ const MiniPlayer = () => {
     <Pressable
       onPress={() => router.push("/player")}
       className="bg-bg-surface-elevated w-full h-18 rounded-2xl absolute p-4 pr-6 flex-row transition-all duration-300 justify-between items-center border border-border/50 shadow-2xl"
-      style={{ bottom: currentSong ? insest.bottom : -100 }}
+      style={{ bottom: playerStatus.playing ? insest.bottom : -100 }}
     >
       <View className="flex-row gap-4.5 items-center">
         {currentSong?.detail.metadata.artwork ? (
@@ -53,7 +53,7 @@ const MiniPlayer = () => {
         ) : (
           <Pressable
             onPress={() => {
-              playMusicHander();
+              player.play();
             }}
           >
             <Play size={20} color="#fff" fill="#fff" />

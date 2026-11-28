@@ -11,10 +11,12 @@ const formatTime = (duration: number) => {
   const second = Math.floor(duration % 60);
   return `${String(minute).padStart(2, "0")}:${String(second).padStart(2, "0")}`;
 };
+
 const SafeAreaView = styled(RNSafeArea);
+
 const player = () => {
   const currentMusic = useCurrentMusic((state) => state.currentMusic);
-  const { player, playerStatus, playMusicHander } = useAudioContext();
+  const { player, playerStatus } = useAudioContext();
 
   return (
     <SafeAreaView className="bg-bg-primary flex-1 pt-15 pl-7 pr-7 items-center">
@@ -43,6 +45,7 @@ const player = () => {
 
       <View className="w-full relative">
         <Slider
+          value={playerStatus.currentTime}
           style={{ width: "100%", height: 20, marginTop: 40 }}
           minimumValue={playerStatus.currentTime}
           maximumValue={playerStatus.duration}
@@ -69,7 +72,7 @@ const player = () => {
         ) : (
           <Pressable
             onPress={() => {
-              playMusicHander();
+              player.play();
             }}
           >
             <Play size={40} color="#fff" fill="#fff" />

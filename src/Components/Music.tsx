@@ -6,14 +6,12 @@ import useAudioContext from "@/Hooks/useAudioContext";
 
 const Music = ({ uri, detail }: MusicType) => {
   const setCurrentMusic = useCurrentMusic((state) => state.setCurrentMusic);
-  const { player, playMusicHander } = useAudioContext();
+  const { playMusicHander } = useAudioContext();
 
   return (
     <Pressable
       onPress={() => {
-        console.log("playing ", detail.metadata.name);
-        playMusicHander();
-        setCurrentMusic({ uri, detail });
+        playMusicHander({ uri, detail });
       }}
       style={({ pressed }) => ({
         width: "100%",
@@ -56,6 +54,7 @@ const Music = ({ uri, detail }: MusicType) => {
           backgroundColor: pressed ? "rgba(24, 24, 36, 0.5)" : "transparent",
           borderRadius: 7,
           padding: 4,
+          paddingBlock: 5,
         })}
       >
         <EllipsisVertical size={16} color="#fff" />

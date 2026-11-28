@@ -8,11 +8,12 @@ import {
   useAudioPlayerStatus,
 } from "expo-audio";
 import useCurrentMusic from "@/Store/CurrentMusicStore";
+import { MusicType } from "@/Types/types";
 
 type AudioPlayerContextType = {
   player: AudioPlayer;
   playerStatus: AudioStatus;
-  playMusicHander: () => void;
+  playMusicHander: ({ uri, detail }: MusicType) => void;
 };
 
 export const AudioPlayerContext = createContext<AudioPlayerContextType | null>(
@@ -21,7 +22,8 @@ export const AudioPlayerContext = createContext<AudioPlayerContextType | null>(
 
 const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
   const currentMusic = useCurrentMusic((state) => state.currentMusic);
-  const player = useAudioPlayer(currentMusic?.uri);
+  const setCurrentMusic = useCurrentMusic((state) => state.setCurrentMusic);
+  const player = useAudioPlayer();
   const playerStatus = useAudioPlayerStatus(player);
 
   useEffect(() => {
@@ -34,7 +36,9 @@ const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     })();
   }, []);
 
-  const playMusicHander = () => {
+  const playMusicHander = ({ uri, detail }: MusicType) => {
+    setCurrentMusic({ uri, detail });
+    player.replace(uri);
     player.play();
     player.setActiveForLockScreen(true, {
       title: currentMusic?.detail.metadata.name,

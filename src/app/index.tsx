@@ -18,6 +18,7 @@ import * as MediaLibrary from "expo-media-library";
 
 export default function Index() {
   const [musics, setMusics] = useState<MusicType[]>([]);
+  const [allMusics, SetAllMusics] = useState<MusicType[]>([]);
   const [loading, setLoading] = useState(true);
   const SafeAreaView = styled(RNsafeArea);
   const [permissionResponse, requestPermission] = MediaLibrary.usePermissions({
@@ -46,6 +47,7 @@ export default function Index() {
         );
         setLoading(false);
         setMusics(songs);
+        SetAllMusics(songs);
       } else {
         Alert.alert(
           "Permission denied",
@@ -61,7 +63,7 @@ export default function Index() {
           All Songs
         </Text>
       </PageHeader>
-      <Search musics={musics} setMusics={setMusics} />
+      <Search allMusics={allMusics} setMusics={setMusics} />
       {/* <QuickAccess /> */}
       <MusicContainer musics={musics} loading={loading} />
 
