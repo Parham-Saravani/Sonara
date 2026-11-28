@@ -2,7 +2,6 @@ import useAllMusics from "@/Store/AllMusicsStore";
 import { MusicType } from "@/Types/types";
 import { getAudioMetadata } from "@missingcore/audio-metadata";
 import { AssetField, MediaType, Query } from "expo-media-library";
-import { useState } from "react";
 
 function useMusics() {
   const setAllMusics = useAllMusics((state) => state.setAllMusics);

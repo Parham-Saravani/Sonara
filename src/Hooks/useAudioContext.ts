@@ -1,5 +1,5 @@
 import { AudioPlayerContext } from "@/Context/AudioPlayer";
-import React, { useContext } from "react";
+import { useContext } from "react";
 
 function useAudioContext() {
   const context = useContext(AudioPlayerContext);

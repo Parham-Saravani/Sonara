@@ -1,6 +1,4 @@
 import { View, Text, Modal } from "react-native";
-import { SplashScreen } from "expo-router";
-import { useEffect } from "react";
 
 const CustomSplashScreen = () => {
 
