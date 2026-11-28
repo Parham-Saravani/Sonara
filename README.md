@@ -1,8 +1,8 @@
 # 🎵 Sonara
 
-Sonara is a local music player for Android built with React Native, Expo, and TypeScript.
+Sonara is a local music player for Android, built with React Native, Expo, and TypeScript.
 
-The application allows users to browse audio files stored on their devices, explore music metadata, and play their favorite tracks through a clean and intuitive interface.
+It allows users to browse audio files stored on their devices, explore music metadata, and enjoy their favorite tracks through a clean and intuitive interface.
 
 ---
 
@@ -43,15 +43,19 @@ The application allows users to browse audio files stored on their devices, expl
 - Access audio files stored on the device
 - Browse available music tracks
 - Retrieve audio file information
-- Extract music metadata such as title, artist, artwork, and duration
+- Extract music metadata, including title, artist, artwork, and duration
+- Refresh the music library to detect newly added tracks
 
 ### ▶️ Music Playback
 
 - Play and pause music
+- Play the next and previous tracks
+- Automatically play the next track when the current one finishes
 - Dedicated music player screen
 - Mini player for controlling music while navigating the app
 - Display currently selected music
-- Visual feedback when selecting a track
+- Seek through tracks using playback progress controls
+- Visual feedback for the currently selected track
 
 ### 🎨 User Experience
 
@@ -63,40 +67,6 @@ The application allows users to browse audio files stored on their devices, expl
 
 ---
 
-## 🚀 Getting Started
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Parham-Saravani/Sonara.git
-cd Sonara
-```
-
-### 2. Install dependencies
-
-```bash
-npm install
-```
-
-### 3. Start the development server
-
-```bash
-npx expo start --dev-client
-```
-
-### 4. Run the application
-
-Install an Expo Development Build on your Android device and connect it to the development server.
-
-> **Note:** Sonara uses native modules and requires an Expo Development Build. Expo Go is not sufficient for all application features.
-
----
-
-## 📱 Platform
-
-- Android
-
----
 
 ## 🎯 Project Goals
 
@@ -116,4 +86,4 @@ Sonara was built to practice and demonstrate:
 
 ## 🚧 Project Status
 
-Sonara is currently under development. New features and improvements are planned.
+Sonara is currently under development. More features and improvements are planned.
