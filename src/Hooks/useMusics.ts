@@ -1,7 +1,10 @@
+import useAllMusics from "@/Store/AllMusicsStore";
 import { getAudioMetadata } from "@missingcore/audio-metadata";
 import { AssetField, MediaType, Query } from "expo-media-library";
 
 function useMusics() {
+  const setAllMusics = useAllMusics((state) => state.setAllMusics);
+
   const takeMusics = async () => {
     const files = await new Query()
       .eq(AssetField.MEDIA_TYPE, MediaType.AUDIO)
@@ -14,7 +17,7 @@ function useMusics() {
         return { uri: uri, detail: data };
       }),
     );
-
+    setAllMusics(songs);
     return songs;
   };
   return { takeMusics };

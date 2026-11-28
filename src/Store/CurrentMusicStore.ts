@@ -1,5 +1,4 @@
 import { MusicType } from "@/Types/types";
-import { Asset } from "expo-media-library";
 import { create } from "zustand";
 
 type MusicStore = {

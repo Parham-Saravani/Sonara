@@ -9,11 +9,14 @@ import {
 } from "expo-audio";
 import useCurrentMusic from "@/Store/CurrentMusicStore";
 import { MusicType } from "@/Types/types";
+import useAllMusics from "@/Store/AllMusicsStore";
 
 type AudioPlayerContextType = {
   player: AudioPlayer;
   playerStatus: AudioStatus;
   playMusicHander: ({ uri, detail }: MusicType) => void;
+  moveToPreviousMusic: () => void;
+  moveToNextMusic: () => void;
 };
 
 export const AudioPlayerContext = createContext<AudioPlayerContextType | null>(
@@ -25,6 +28,7 @@ const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
   const setCurrentMusic = useCurrentMusic((state) => state.setCurrentMusic);
   const player = useAudioPlayer();
   const playerStatus = useAudioPlayerStatus(player);
+  const allMusics = useAllMusics((state) => state.allMusics);
 
   useEffect(() => {
     if (currentMusic) {
@@ -39,6 +43,30 @@ const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     })();
   }, []);
 
+  const moveToPreviousMusic = () => {
+    const currentMusicIndex = allMusics?.findIndex(
+      (music) => music.uri === currentMusic?.uri,
+    );
+    const previousMusic = allMusics?.[currentMusicIndex! - 1];
+    if (previousMusic) {
+      playMusicHander({ ...previousMusic });
+    } else {
+      const lastMusic = allMusics?.[allMusics.length - 1];
+      playMusicHander({ ...lastMusic! });
+    }
+  };
+  const moveToNextMusic = () => {
+    const currentMusicIndex = allMusics?.findIndex(
+      (music) => music.uri === currentMusic?.uri,
+    );
+    const nextMusic = allMusics?.[currentMusicIndex! + 1];
+    if (nextMusic) {
+      playMusicHander({ ...nextMusic });
+    } else {
+      const firstMusic = allMusics?.[0];
+      playMusicHander({ ...firstMusic! });
+    }
+  };
   const playMusicHander = ({ uri, detail }: MusicType) => {
     setCurrentMusic({ uri, detail });
     player.replace(uri);
@@ -52,7 +80,13 @@ const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <AudioPlayerContext.Provider
-      value={{ player, playerStatus, playMusicHander }}
+      value={{
+        player,
+        playerStatus,
+        playMusicHander,
+        moveToPreviousMusic,
+        moveToNextMusic,
+      }}
     >
       {children}
     </AudioPlayerContext.Provider>

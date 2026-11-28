@@ -9,7 +9,7 @@ const MiniPlayer = () => {
   const currentSong = useCurrentMusic((state) => state.currentMusic);
   const insest = useSafeAreaInsets();
   const router = useRouter();
-  const { player, playerStatus, playMusicHander } = useAudioContext();
+  const { player, playerStatus, moveToNextMusic } = useAudioContext();
 
   return (
     <Pressable
@@ -60,7 +60,7 @@ const MiniPlayer = () => {
           </Pressable>
         )}
 
-        <Pressable>
+        <Pressable onPress={moveToNextMusic}>
           <SkipForward size={20} fill="#fff" color="#fff" />
         </Pressable>
       </View>

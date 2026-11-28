@@ -16,7 +16,7 @@ const SafeAreaView = styled(RNSafeArea);
 
 const player = () => {
   const currentMusic = useCurrentMusic((state) => state.currentMusic);
-  const { player, playerStatus } = useAudioContext();
+  const { player, playerStatus, moveToNextMusic, moveToPreviousMusic } = useAudioContext();
 
   return (
     <SafeAreaView className="bg-bg-primary flex-1 pt-15 pl-7 pr-7 items-center">
@@ -66,9 +66,10 @@ const player = () => {
       </View>
 
       <View className="mt-15 flex-row gap-10">
-        <Pressable>
+        <Pressable onPress={moveToPreviousMusic}>
           <SkipBack size={40} color="#fff" fill="#fff" />
         </Pressable>
+
         {playerStatus.playing ? (
           <Pressable onPress={() => player.pause()}>
             <Pause size={40} color="#fff" fill="#fff" />
@@ -83,7 +84,7 @@ const player = () => {
           </Pressable>
         )}
 
-        <Pressable>
+        <Pressable onPress={moveToNextMusic}>
           <SkipForward size={40} color="#fff" fill="#fff" />
         </Pressable>
       </View>
