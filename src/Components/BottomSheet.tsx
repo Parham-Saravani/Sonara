@@ -1,4 +1,4 @@
-import { ModalContentType } from "@/Types/types";
+import { ModalContentType, MusicType } from "@/Types/types";
 import { Dispatch, SetStateAction } from "react";
 import { View, Text, Modal, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -8,11 +8,13 @@ import useMusics from "@/Hooks/useMusics";
 
 type BottomSheetProps = {
   bottomSheetContent: ModalContentType;
+  setMusics: Dispatch<SetStateAction<MusicType[]>>;
   setBottomSheetContent: Dispatch<SetStateAction<ModalContentType>>;
 };
 
 const BottomSheet = ({
   bottomSheetContent,
+  setMusics,
   setBottomSheetContent,
 }: BottomSheetProps) => {
   const inset = useSafeAreaInsets();
@@ -20,10 +22,10 @@ const BottomSheet = ({
 
   const deleteMusicHandler = async () => {
     if (bottomSheetContent.asset) {
-      const isDeleted = await MediaLibrary.Asset.delete([
-        bottomSheetContent.asset,
-      ]);
+      await MediaLibrary.Asset.delete([bottomSheetContent.asset]);
       setBottomSheetContent({ asset: null, isModalVisible: false });
+      const songs = await takeMusics();
+      setMusics(songs);
     }
   };
   return (

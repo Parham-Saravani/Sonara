@@ -58,13 +58,14 @@ const Music = ({ uri, detail, asset, setBottomSheetContent }: MusicProps) => {
       <View className="flex-row gap-3">
         {isActive && <AudioLines size={23} color="#8b5cf6" />}
         <Pressable
-          onPress={() =>
-            setBottomSheetContent({ asset, isModalVisible: true })
-          }
+          onPress={() => setBottomSheetContent({ asset, isModalVisible: true })}
           style={({ pressed }) => ({
             backgroundColor: pressed ? "rgba(24, 24, 36, 0.5)" : "transparent",
             borderRadius: 7,
-            padding: 4,
+            width: 40,
+            height:40,
+            justifyContent: "center",
+            alignItems: "center",
             paddingBlock: 5,
           })}
         >
