@@ -29,7 +29,7 @@ const MusicContainer = ({
     setLoading(false);
   };
 
-  if (loading) {
+  if (loading || musics.length === 0) {
     return (
       <FlatList
         style={{ marginTop: 10 }}

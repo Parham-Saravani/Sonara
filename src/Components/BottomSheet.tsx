@@ -3,7 +3,6 @@ import { Dispatch, SetStateAction } from "react";
 import { View, Text, Modal, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as MediaLibrary from "expo-media-library";
-import useAllMusics from "@/Store/AllMusicsStore";
 import useMusics from "@/Hooks/useMusics";
 
 type BottomSheetProps = {
