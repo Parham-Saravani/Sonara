@@ -1,9 +1,12 @@
 import { ModalContentType, MusicType } from "@/Types/types";
 import { Dispatch, SetStateAction } from "react";
-import { View, Text, Modal, Pressable } from "react-native";
+import { View, Text, Modal, Pressable } from "react-native-css/components";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as MediaLibrary from "expo-media-library";
 import useMusics from "@/Hooks/useMusics";
+import player from "@/app/player";
+import useAudioContext from "@/Hooks/useAudioContext";
+import useCurrentMusic from "@/Store/CurrentMusicStore";
 
 type BottomSheetProps = {
   bottomSheetContent: ModalContentType;
@@ -18,15 +21,31 @@ const BottomSheet = ({
 }: BottomSheetProps) => {
   const inset = useSafeAreaInsets();
   const { takeMusics } = useMusics();
+  const { player } = useAudioContext();
+  const currentMusic = useCurrentMusic((state) => state.currentMusic);
+  const setCurrentMusic = useCurrentMusic((state) => state.setCurrentMusic);
 
   const deleteMusicHandler = async () => {
     if (bottomSheetContent.asset) {
-      await MediaLibrary.Asset.delete([bottomSheetContent.asset]);
-      setBottomSheetContent({ asset: null, isModalVisible: false });
-      const songs = await takeMusics();
-      setMusics(songs);
+      try {
+        if (bottomSheetContent.uri === currentMusic?.uri) {
+          setCurrentMusic(null);
+          player.pause();
+        }
+        await MediaLibrary.Asset.delete([bottomSheetContent.asset]);
+        setBottomSheetContent({
+          uri: null,
+          asset: null,
+          isModalVisible: false,
+        });
+        const songs = await takeMusics();
+        setMusics(songs);
+      } catch (error) {
+      } finally {
+      }
     }
   };
+
   return (
     <Modal
       transparent
@@ -35,7 +54,11 @@ const BottomSheet = ({
     >
       <Pressable
         onPress={() =>
-          setBottomSheetContent({ asset: null, isModalVisible: false })
+          setBottomSheetContent({
+            uri: null,
+            asset: null,
+            isModalVisible: false,
+          })
         }
         className={`justify-end items-center flex-1 transition-colors duration-300`}
       >
@@ -51,7 +74,9 @@ const BottomSheet = ({
               backgroundColor: pressed ? "#232334" : "transparent",
             })}
           >
-            <Text className="text-text-primary text-lg font-Poppins-Medium">Delete</Text>
+            <Text className="text-text-primary text-lg font-Poppins-Medium">
+              Delete
+            </Text>
           </Pressable>
           <Pressable
             style={({ pressed }) => ({
@@ -60,7 +85,9 @@ const BottomSheet = ({
               backgroundColor: pressed ? "#232334" : "transparent",
             })}
           >
-            <Text className="text-text-primary text-lg font-Poppins-Medium">Add to favorites</Text>
+            <Text className="text-text-primary text-lg font-Poppins-Medium">
+              Add to favorites
+            </Text>
           </Pressable>
         </View>
       </Pressable>

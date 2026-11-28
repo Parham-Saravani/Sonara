@@ -1,6 +1,6 @@
 import useCurrentMusic from "@/Store/CurrentMusicStore";
 import { Play, SkipForward, Pause } from "lucide-react-native";
-import { View, Text, Pressable, Image } from "react-native";
+import { View, Text, Pressable, Image } from "react-native-css/components";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import useAudioContext from "@/Hooks/useAudioContext";

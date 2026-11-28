@@ -1,5 +1,5 @@
 import useCurrentMusic from "@/Store/CurrentMusicStore";
-import { View, Text, Image, Pressable } from "react-native";
+import { View, Text, Image, Pressable } from "react-native-css/components";
 import { styled } from "react-native-css";
 import { Pause, Play, SkipForward, SkipBack } from "lucide-react-native";
 import { SafeAreaView as RNSafeArea } from "react-native-safe-area-context";

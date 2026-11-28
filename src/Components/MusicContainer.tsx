@@ -1,4 +1,4 @@
-import { FlatList, View, Text } from "react-native";
+import { FlatList, View, Text } from "react-native-css/components";
 import Music from "@/Components/Music";
 import { ModalContentType, MusicType } from "@/Types/types";
 import SkeletonMusic from "./SkeletonMusic";
@@ -48,7 +48,6 @@ const MusicContainer = ({
       contentContainerStyle={{ paddingBottom: 70 }}
       data={musics}
       initialNumToRender={8}
-      removeClippedSubviews={true}
       renderItem={({ item }) => (
         <Music setBottomSheetContent={setBottomSheetContent} {...item} />
       )}

@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { View } from "react-native";
+import { View } from "react-native-css/components";
 
 type PageHeaderProps = {
   children: ReactNode;

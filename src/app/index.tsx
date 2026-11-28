@@ -1,7 +1,7 @@
 import MiniPlayer from "@/Components/MiniPlayer";
 import PageHeader from "@/Components/PageHeader";
 import Search from "@/Components/Search";
-import { Alert, Text } from "react-native";
+import { Alert, Text } from "react-native-css/components";
 import { styled } from "react-native-css";
 import { SafeAreaView as RNsafeArea } from "react-native-safe-area-context";
 import MusicContainer from "@/Components/MusicContainer";
@@ -11,12 +11,14 @@ import useMusics from "@/Hooks/useMusics";
 import { ModalContentType, MusicType } from "@/Types/types";
 import BottomSheet from "@/Components/BottomSheet";
 import useAllMusics from "@/Store/AllMusicsStore";
+import QuickAccess from "@/Components/QuickAccess";
 
 export default function Index() {
   const [musics, setMusics] = useState<MusicType[]>([]);
   const SafeAreaView = styled(RNsafeArea);
   const [bottomSheetContent, setBottomSheetContent] =
     useState<ModalContentType>({
+      uri: null,
       asset: null,
       isModalVisible: false,
     });
@@ -54,7 +56,7 @@ export default function Index() {
         </Text>
       </PageHeader>
       <Search setMusics={setMusics} />
-      {/* <QuickAccess /> */}
+      <QuickAccess />
       <MusicContainer
         setBottomSheetContent={setBottomSheetContent}
         musics={musics}

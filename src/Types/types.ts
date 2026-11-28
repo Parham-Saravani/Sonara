@@ -8,6 +8,7 @@ export type MusicType = {
 };
 
 export type ModalContentType = {
+  uri: string | null;
   asset: Asset | null;
   isModalVisible: boolean;
 };

@@ -1,4 +1,10 @@
-import { View, Text, Pressable, Image, Alert } from "react-native";
+import {
+  View,
+  Text,
+  Pressable,
+  Image,
+  Alert,
+} from "react-native-css/components";
 import { AudioLines, EllipsisVertical } from "lucide-react-native";
 import useCurrentMusic from "@/Store/CurrentMusicStore";
 import type { ModalContentType, MusicType } from "@/Types/types";
@@ -66,7 +72,9 @@ const Music = ({ uri, detail, asset, setBottomSheetContent }: MusicProps) => {
       <View className="flex-row gap-3 items-center">
         {isActive && <AudioLines size={23} color="#8b5cf6" />}
         <Pressable
-          onPress={() => setBottomSheetContent({ asset, isModalVisible: true })}
+          onPress={() =>
+            setBottomSheetContent({ uri, asset, isModalVisible: true })
+          }
           style={({ pressed }) => ({
             backgroundColor: pressed ? "rgba(24, 24, 36, 0.5)" : "transparent",
             borderRadius: 7,
