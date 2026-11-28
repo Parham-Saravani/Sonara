@@ -1,6 +1,6 @@
 import { FlatList, View, Text } from "react-native";
 import Music from "@/Components/Music";
-import { MusicType } from "@/Types/types";
+import { ModalContentType, MusicType } from "@/Types/types";
 import SkeletonMusic from "./SkeletonMusic";
 import LottieView from "lottie-react-native";
 import { Dispatch, SetStateAction, useState } from "react";
@@ -10,12 +10,14 @@ type MusicContainerProps = {
   setLoading: Dispatch<SetStateAction<boolean>>;
   loading: boolean;
   musics: MusicType[];
+  setBottomSheetContent: Dispatch<SetStateAction<ModalContentType>>;
 };
 
 const MusicContainer = ({
   setLoading,
   loading,
   musics,
+  setBottomSheetContent,
 }: MusicContainerProps) => {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const { takeMusics } = useMusics();
@@ -32,7 +34,7 @@ const MusicContainer = ({
     return (
       <FlatList
         style={{ marginTop: 10 }}
-        data={Array.from({ length: 9 })}
+        data={Array.from({ length: 8 })}
         renderItem={() => <SkeletonMusic />}
       ></FlatList>
     );
@@ -47,7 +49,9 @@ const MusicContainer = ({
       data={musics}
       initialNumToRender={8}
       removeClippedSubviews={true}
-      renderItem={({ item }) => <Music {...item} />}
+      renderItem={({ item }) => (
+        <Music setBottomSheetContent={setBottomSheetContent} {...item} />
+      )}
       keyExtractor={(item, index) => item.uri.toString()}
       className="mt-6 pb-20"
     ></FlatList>

@@ -13,8 +13,9 @@ function useMusics() {
     const songs = await Promise.all(
       files.map(async (asset) => {
         const uri = await asset.getUri();
+        const info = await asset.getInfo();
         const data = await getAudioMetadata(uri, ["artist", "name", "artwork"]);
-        return { uri: uri, detail: data };
+        return { uri: uri, detail: data, asset };
       }),
     );
     setAllMusics(songs);

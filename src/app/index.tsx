@@ -1,21 +1,26 @@
 import MiniPlayer from "@/Components/MiniPlayer";
 import PageHeader from "@/Components/PageHeader";
 import Search from "@/Components/Search";
-import { Alert, Text } from "react-native";
+import { Alert, Modal, Text } from "react-native";
 import { styled } from "react-native-css";
 import { SafeAreaView as RNsafeArea } from "react-native-safe-area-context";
 import MusicContainer from "@/Components/MusicContainer";
 import { useEffect, useState } from "react";
-import { requestPermissionsAsync } from "expo-media-library";
 import * as MediaLibrary from "expo-media-library";
 import useMusics from "@/Hooks/useMusics";
-import { MusicType } from "@/Types/types";
+import { ModalContentType, MusicType } from "@/Types/types";
+import BottomSheet from "@/Components/BottomSheet";
 
 export default function Index() {
   const [musics, setMusics] = useState<MusicType[]>([]);
   const [allMusics, setAllMusics] = useState<MusicType[]>([]);
   const [loading, setLoading] = useState(true);
   const SafeAreaView = styled(RNsafeArea);
+  const [bottomSheetContent, setBottomSheetContent] =
+    useState<ModalContentType>({
+      asset: null,
+      isModalVisible: false,
+    });
 
   const [_, requestPermission] = MediaLibrary.usePermissions({
     writeOnly: false,
@@ -50,11 +55,15 @@ export default function Index() {
       <Search allMusics={allMusics} setMusics={setMusics} />
       {/* <QuickAccess /> */}
       <MusicContainer
+        setBottomSheetContent={setBottomSheetContent}
         musics={musics}
         setLoading={setLoading}
         loading={loading}
       />
-
+      <BottomSheet
+        bottomSheetContent={bottomSheetContent}
+        setBottomSheetContent={setBottomSheetContent}
+      />
       <MiniPlayer />
     </SafeAreaView>
   );

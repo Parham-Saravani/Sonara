@@ -1,4 +1,3 @@
-import { View, Text } from "react-native";
 import { createContext, ReactNode, useEffect } from "react";
 import {
   AudioPlayer,
