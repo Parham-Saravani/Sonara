@@ -2,19 +2,18 @@ import { View, Text, Pressable, Image } from "react-native";
 import { EllipsisVertical } from "lucide-react-native";
 import useCurrentMusic from "@/Store/CurrentMusicStore";
 import type { MusicType } from "@/Types/types";
-import { useContext } from "react";
-import { AudioPlayerContext } from "@/Context/AudioPlayer";
 import useAudioContext from "@/Hooks/useAudioContext";
 
 const Music = ({ uri, detail }: MusicType) => {
   const setCurrentMusic = useCurrentMusic((state) => state.setCurrentMusic);
-  const { playMusicHander } = useAudioContext();
+  const { player, playMusicHander } = useAudioContext();
 
   return (
     <Pressable
       onPress={() => {
-        setCurrentMusic({ uri, detail });
+        console.log("playing ", detail.metadata.name);
         playMusicHander();
+        setCurrentMusic({ uri, detail });
       }}
       style={({ pressed }) => ({
         width: "100%",

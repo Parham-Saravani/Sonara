@@ -21,38 +21,26 @@ export const AudioPlayerContext = createContext<AudioPlayerContextType | null>(
 
 const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
   const currentMusic = useCurrentMusic((state) => state.currentMusic);
-  const playMusic = useCurrentMusic((state) => state.playMusic);
-  const pauseMusic = useCurrentMusic((state) => state.pauseMusic);
   const player = useAudioPlayer(currentMusic?.uri);
   const playerStatus = useAudioPlayerStatus(player);
 
   useEffect(() => {
     (async () => {
-      const configureAudio = async () => {
-        await setAudioModeAsync({
-          playsInSilentMode: true,
-          shouldPlayInBackground: true,
-          interruptionMode: "doNotMix",
-        });
-      };
+      await setAudioModeAsync({
+        playsInSilentMode: true,
+        shouldPlayInBackground: true,
+        interruptionMode: "doNotMix",
+      });
     })();
   }, []);
 
   const playMusicHander = () => {
+    player.play();
     player.setActiveForLockScreen(true, {
       title: currentMusic?.detail.metadata.name,
       artist: currentMusic?.detail.metadata.artist,
     });
-    player.play();
   };
-
-  useEffect(() => {
-    if (playerStatus.playing) {
-      playMusic();
-    } else {
-      pauseMusic();
-    }
-  }, [playerStatus.playing]);
 
   return (
     <AudioPlayerContext.Provider

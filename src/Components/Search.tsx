@@ -1,7 +1,12 @@
-import { useState } from "react";
+import { MusicType } from "@/Types/types";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { TextInput } from "react-native";
 
-const Search = () => {
+type SearchProps = {
+  musics: MusicType[];
+  setMusics: Dispatch<SetStateAction<MusicType[]>>;
+};
+const Search = ({ musics, setMusics }: SearchProps) => {
   const [searchText, setSearchText] = useState("");
 
   return (

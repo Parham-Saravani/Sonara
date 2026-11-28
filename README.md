@@ -20,7 +20,6 @@ The application allows users to browse audio files stored on their devices, expl
   <img src="https://img.shields.io/badge/Expo_Media_Library-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo Media Library">
 </p>
 
-
 ---
 
 ## 📷 Screenshots
@@ -63,8 +62,6 @@ The application allows users to browse audio files stored on their devices, expl
 - Responsive layouts for different screen sizes
 
 ---
-
-
 
 ## 🚀 Getting Started
 

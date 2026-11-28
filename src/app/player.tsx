@@ -1,28 +1,19 @@
 import useCurrentMusic from "@/Store/CurrentMusicStore";
 import { View, Text, Image, Pressable } from "react-native";
 import { styled } from "react-native-css";
-import {
-  Pause,
-  Play,
-  SkipForward,
-  SkipBack,
-  PlaySquare,
-} from "lucide-react-native";
+import { Pause, Play, SkipForward, SkipBack } from "lucide-react-native";
 import { SafeAreaView as RNSafeArea } from "react-native-safe-area-context";
 import Slider from "@react-native-community/slider";
 import useAudioContext from "@/Hooks/useAudioContext";
 
 const formatTime = (duration: number) => {
   const minute = Math.floor(duration / 60);
-  const second = duration % 60;
+  const second = Math.floor(duration % 60);
   return `${String(minute).padStart(2, "0")}:${String(second).padStart(2, "0")}`;
 };
 const SafeAreaView = styled(RNSafeArea);
 const player = () => {
   const currentMusic = useCurrentMusic((state) => state.currentMusic);
-  const isPlaying = useCurrentMusic((state) => state.isPlaying);
-  const playMusic = useCurrentMusic((state) => state.playMusic);
-  const pauseMusic = useCurrentMusic((state) => state.pauseMusic);
   const { player, playerStatus, playMusicHander } = useAudioContext();
 
   return (
@@ -40,15 +31,13 @@ const player = () => {
           className="text-text-primary font-bold text-3xl max-w-80"
           numberOfLines={1}
         >
-          Halet Khobe
-          {/* {currentMusic?.detail.metadata.name} */}
+          {currentMusic?.detail.metadata.name}
         </Text>
         <Text
           className="text-text-secondary text-xl max-w-80"
           numberOfLines={1}
         >
-          Khojasteh
-          {/* {currentMusic?.detail.metadata.artist} */}
+          {currentMusic?.detail.metadata.artist}
         </Text>
       </View>
 
@@ -73,18 +62,14 @@ const player = () => {
         <Pressable>
           <SkipBack size={40} color="#fff" fill="#fff" />
         </Pressable>
-        {isPlaying ? (
-          <Pressable
-            onPress={() => {
-              playMusicHander();
-            }}
-          >
+        {playerStatus.playing ? (
+          <Pressable onPress={() => player.pause()}>
             <Pause size={40} color="#fff" fill="#fff" />
           </Pressable>
         ) : (
           <Pressable
             onPress={() => {
-              player.play();
+              playMusicHander();
             }}
           >
             <Play size={40} color="#fff" fill="#fff" />

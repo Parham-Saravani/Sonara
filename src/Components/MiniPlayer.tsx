@@ -7,12 +7,9 @@ import useAudioContext from "@/Hooks/useAudioContext";
 
 const MiniPlayer = () => {
   const currentSong = useCurrentMusic((state) => state.currentMusic);
-  const isPlaying = useCurrentMusic((state) => state.isPlaying);
-  const pauseMusic = useCurrentMusic((state) => state.pauseMusic);
-  const playMusic = useCurrentMusic((state) => state.playMusic);
   const insest = useSafeAreaInsets();
   const router = useRouter();
-  const { player, playMusicHander } = useAudioContext();
+  const { player, playerStatus, playMusicHander } = useAudioContext();
 
   return (
     <Pressable
@@ -45,7 +42,7 @@ const MiniPlayer = () => {
         </View>
       </View>
       <View className="flex-row gap-5">
-        {isPlaying ? (
+        {playerStatus.playing ? (
           <Pressable
             onPress={() => {
               player.pause();

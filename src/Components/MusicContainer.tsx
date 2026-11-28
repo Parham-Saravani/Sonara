@@ -1,52 +1,12 @@
-import { FlatList, Alert, View, Text, ActivityIndicator } from "react-native";
-import { useEffect, useState } from "react";
+import { FlatList, View, Text } from "react-native";
 import Music from "@/Components/Music";
-import * as MediaLibrary from "expo-media-library";
-import { Query, AssetField, MediaType } from "expo-media-library";
-import {
-  getAudioMetadata,
-  MetadataResponse,
-} from "@missingcore/audio-metadata";
 import { MusicType } from "@/Types/types";
 import SkeletonMusic from "./SkeletonMusic";
+import LottieView from "lottie-react-native";
 
-const MusicContainer = () => {
-  const [musics, setMusics] = useState<MusicType[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [permissionResponse, requestPermission] = MediaLibrary.usePermissions({
-    writeOnly: false,
-    granularPermissions: ["audio"],
-  });
+type MusicContainerProps = { loading: boolean; musics: MusicType[] };
 
-  useEffect(() => {
-    (async () => {
-      const permission = await requestPermission();
-      if (permission.granted) {
-        const files = await new Query()
-          .eq(AssetField.MEDIA_TYPE, MediaType.AUDIO)
-          .exe();
-
-        const songs = await Promise.all(
-          files.map(async (asset) => {
-            const uri = await asset.getUri();
-            const data = await getAudioMetadata(uri, [
-              "artist",
-              "name",
-              "artwork",
-            ]);
-            return { uri: uri, detail: data };
-          }),
-        );
-        setLoading(false);
-        setMusics(songs);
-      } else {
-        Alert.alert(
-          "Permission denied",
-          "You cannot access your media library.",
-        );
-      }
-    })();
-  }, []);
+const MusicContainer = ({ loading, musics }: MusicContainerProps) => {
   if (loading) {
     return (
       <FlatList
@@ -67,8 +27,24 @@ const MusicContainer = () => {
       className="mt-6 pb-20"
     ></FlatList>
   ) : (
-    <View className="flex-1 justify-center items-center">
-      <Text className="text-7xl text-white">no music found</Text>
+    <View className="flex-1 justify-center items-center px-8">
+      <LottieView
+        source={require("../../assets/lottie/No-Item-Found.json")}
+        autoPlay
+        loop
+        style={{
+          width: 260,
+          height: 180,
+        }}
+      />
+
+      <Text className="text-white text-xl font-bold mt-4">
+        No Results Found
+      </Text>
+
+      <Text className="text-gray-400 text-sm text-center leading-6 mt-2">
+        We couldn't find any music matching
+      </Text>
     </View>
   );
 };
