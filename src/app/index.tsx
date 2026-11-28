@@ -6,48 +6,25 @@ import { styled } from "react-native-css";
 import { SafeAreaView as RNsafeArea } from "react-native-safe-area-context";
 import MusicContainer from "@/Components/MusicContainer";
 import { useEffect, useState } from "react";
-import {
-  AssetField,
-  MediaType,
-  Query,
-  requestPermissionsAsync,
-} from "expo-media-library";
-import { getAudioMetadata } from "@missingcore/audio-metadata";
-import { MusicType } from "@/Types/types";
+import { requestPermissionsAsync } from "expo-media-library";
 import * as MediaLibrary from "expo-media-library";
+import useMusics from "@/Hooks/useMusics";
 
 export default function Index() {
-  const [musics, setMusics] = useState<MusicType[]>([]);
-  const [allMusics, SetAllMusics] = useState<MusicType[]>([]);
   const [loading, setLoading] = useState(true);
   const SafeAreaView = styled(RNsafeArea);
   const [permissionResponse, requestPermission] = MediaLibrary.usePermissions({
     writeOnly: false,
     granularPermissions: ["audio"],
   });
+  const { musics, allMusics, takeMusics } = useMusics();
 
   useEffect(() => {
     (async () => {
-      const permission = await requestPermissionsAsync();
+      const permission = await requestPermission();
       if (permission.granted) {
-        const files = await new Query()
-          .eq(AssetField.MEDIA_TYPE, MediaType.AUDIO)
-          .exe();
-
-        const songs = await Promise.all(
-          files.map(async (asset) => {
-            const uri = await asset.getUri();
-            const data = await getAudioMetadata(uri, [
-              "artist",
-              "name",
-              "artwork",
-            ]);
-            return { uri: uri, detail: data };
-          }),
-        );
+        await takeMusics();
         setLoading(false);
-        setMusics(songs);
-        SetAllMusics(songs);
       } else {
         Alert.alert(
           "Permission denied",
@@ -63,9 +40,13 @@ export default function Index() {
           All Songs
         </Text>
       </PageHeader>
-      <Search allMusics={allMusics} setMusics={setMusics} />
+      <Search allMusics={allMusics} />
       {/* <QuickAccess /> */}
-      <MusicContainer musics={musics} loading={loading} />
+      <MusicContainer
+        setLoading={setLoading}
+        musics={musics}
+        loading={loading}
+      />
 
       <MiniPlayer />
     </SafeAreaView>

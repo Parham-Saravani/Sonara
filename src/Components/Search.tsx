@@ -2,13 +2,15 @@ import { MusicType } from "@/Types/types";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Pressable, TextInput, View } from "react-native";
 import { X } from "lucide-react-native";
+import useMusics from "@/Hooks/useMusics";
 
 type SearchProps = {
   allMusics: MusicType[];
-  setMusics: Dispatch<SetStateAction<MusicType[]>>;
 };
-const Search = ({ setMusics, allMusics }: SearchProps) => {
+const Search = ({ allMusics }: SearchProps) => {
   const [searchText, setSearchText] = useState("");
+  const { setMusics } = useMusics();
+  
   useEffect(() => {
     const filtered = allMusics.filter(
       (music) =>

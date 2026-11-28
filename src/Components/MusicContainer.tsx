@@ -3,10 +3,31 @@ import Music from "@/Components/Music";
 import { MusicType } from "@/Types/types";
 import SkeletonMusic from "./SkeletonMusic";
 import LottieView from "lottie-react-native";
+import { Dispatch, SetStateAction, useState } from "react";
+import useMusics from "@/Hooks/useMusics";
 
-type MusicContainerProps = { loading: boolean; musics: MusicType[] };
+type MusicContainerProps = {
+  setLoading: Dispatch<SetStateAction<boolean>>;
+  loading: boolean;
+  musics: MusicType[];
+};
 
-const MusicContainer = ({ loading, musics }: MusicContainerProps) => {
+const MusicContainer = ({
+  setLoading,
+  loading,
+  musics,
+}: MusicContainerProps) => {
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const { takeMusics } = useMusics();
+  
+  const onRefresh = async () => {
+    setLoading(true);
+    setIsRefreshing(true);
+    await takeMusics();
+    setIsRefreshing(false);
+    setLoading(false);
+  };
+
   if (loading) {
     return (
       <FlatList
@@ -18,6 +39,8 @@ const MusicContainer = ({ loading, musics }: MusicContainerProps) => {
   }
   return musics.length !== 0 ? (
     <FlatList
+      refreshing={isRefreshing}
+      onRefresh={onRefresh}
       showsVerticalScrollIndicator={false}
       style={{ width: "100%" }}
       contentContainerStyle={{ paddingBottom: 70 }}
