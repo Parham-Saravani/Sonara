@@ -1,5 +1,11 @@
 {
   "expo": {
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/353cf0e3-1da0-401a-b77b-1d34eb8243e5"
+    },
     "name": "Sonara",
     "slug": "Sonara",
     "version": "1.0.0",
@@ -30,14 +36,16 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#0D0D14",
-          "image": "./assets/images/appIcon.png",
-          "imageWidth": 76
+          "image": "./assets/images/splash-image.png",
+          "imageWidth": 100
         }
       ],
       [
         "expo-media-library",
         {
-          "granularPermissions": ["audio"]
+          "granularPermissions": [
+            "audio"
+          ]
         }
       ],
       [
@@ -45,7 +53,8 @@
         {
           "enableBackgroundPlayback": true
         }
-      ]
+      ],
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,

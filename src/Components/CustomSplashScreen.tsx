@@ -1,11 +1,14 @@
-import { View, Text, Modal } from "react-native";
+import { View, Text, Modal, Image } from "react-native";
 
 const CustomSplashScreen = () => {
-
   return (
     <Modal visible animationType="fade">
       <View className="flex-1 relative bg-bg-primary items-center justify-center">
-        <Text className="text-7xl text-accent-primary font-bold">Sonara</Text>
+        <Image
+          source={require("../../assets/images/splash-image.png")}
+          style={{ width: 200, height: 200 }}
+        />
+        <Text className="text-5xl text-text-primary font-bold">Sonara</Text>
       </View>
     </Modal>
   );

@@ -16,7 +16,8 @@ const SafeAreaView = styled(RNSafeArea);
 
 const player = () => {
   const currentMusic = useCurrentMusic((state) => state.currentMusic);
-  const { player, playerStatus, moveToNextMusic, moveToPreviousMusic } = useAudioContext();
+  const { player, playerStatus, moveToNextMusic, moveToPreviousMusic } =
+    useAudioContext();
 
   return (
     <SafeAreaView className="bg-bg-primary flex-1 pt-15 pl-7 pr-7 items-center">
@@ -30,13 +31,13 @@ const player = () => {
       )}
       <View className="mt-7 items-center">
         <Text
-          className="text-text-primary font-bold text-3xl max-w-80"
+          className="text-text-primary font-bold text-3xl max-w-80 font-Poppins-Black"
           numberOfLines={1}
         >
           {currentMusic?.detail.metadata.name}
         </Text>
         <Text
-          className="text-text-secondary text-xl max-w-80"
+          className="text-text-secondary text-xl max-w-80 font-Poppins-Regular"
           numberOfLines={1}
         >
           {currentMusic?.detail.metadata.artist}
@@ -57,10 +58,10 @@ const player = () => {
           maximumTrackTintColor="gray"
           thumbSize={15}
         />
-        <Text className="text-text-secondary text-sm absolute -bottom-6 left-1">
+        <Text className="text-text-secondary text-sm absolute -bottom-6 left-1 font-Poppins-Medium">
           {formatTime(playerStatus.currentTime)}
         </Text>
-        <Text className="text-text-secondary text-sm absolute -bottom-6 right-1">
+        <Text className="text-text-secondary text-sm absolute -bottom-6 right-1 font-Poppins-Medium">
           {formatTime(playerStatus.duration)}
         </Text>
       </View>

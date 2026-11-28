@@ -30,18 +30,18 @@ export default function Index() {
 
   useEffect(() => {
     (async () => {
-      const permission = await requestPermission();
-      if (permission.granted) {
-        const musics = await takeMusics();
-        if (musics) {
-          setMusics(musics);
-          setAllMusics(musics);
+      try {
+        const permission = await requestPermission();
+        if (!permission.granted) {
+          return;
         }
-      } else {
-        Alert.alert(
-          "Permission denied",
-          "You cannot access your media library.",
-        );
+
+        const musics = await takeMusics();
+
+        setMusics(musics);
+        setAllMusics(musics);
+      } catch (error) {
+        Alert.alert(`${error}`);
       }
     })();
   }, []);
@@ -49,7 +49,7 @@ export default function Index() {
   return (
     <SafeAreaView className="relative bg-bg-primary flex-1 pt-5 pl-4 pr-4 items-center">
       <PageHeader>
-        <Text className="text-text-primary text-4xl font-bold  content-center ">
+        <Text className="text-text-primary text-4xl font-bold  content-center font-Poppins-Black">
           All Songs
         </Text>
       </PageHeader>

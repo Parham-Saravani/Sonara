@@ -28,13 +28,13 @@ const MiniPlayer = () => {
         )}
         <View>
           <Text
-            className="text-text-primary w-50 text-[13px]"
+            className="text-text-primary w-50 text-[13px] font-Poppins-Medium"
             numberOfLines={1}
           >
             {currentSong?.detail.metadata.name}
           </Text>
           <Text
-            className="text-text-secondary text-[11px] w-40"
+            className="text-text-secondary text-[11px] w-40 font-Poppins-Regular"
             numberOfLines={1}
           >
             {currentSong?.detail.metadata.artist}

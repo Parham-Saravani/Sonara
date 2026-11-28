@@ -26,7 +26,7 @@ const Search = ({ setMusics }: SearchProps) => {
   return (
     <View className="w-full">
       <TextInput
-        className="relative bg-bg-surface border w-full placeholder:text-text-secondary h-15 border-border/30 rounded-3xl mt-5 text-[15px] text-text-secondary pl-4 pr-14"
+        className="font-Poppins-Regular relative bg-bg-surface border w-full placeholder:text-text-secondary h-15 border-border/30 rounded-3xl mt-5 text-[15px] text-text-secondary pl-4 pr-14"
         placeholder="Search songs"
         value={searchText}
         onChangeText={setSearchText}

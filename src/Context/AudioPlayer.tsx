@@ -72,8 +72,8 @@ const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
       playMusicHander({ ...firstMusic! });
     }
   };
-  const playMusicHander = ({ uri, detail }: MusicType) => {
-    setCurrentMusic({ uri, detail });
+  const playMusicHander = ({ uri, detail, asset }: MusicType) => {
+    setCurrentMusic({ uri, detail, asset });
     player.replace(uri);
     player.play();
 

@@ -51,7 +51,7 @@ const BottomSheet = ({
               backgroundColor: pressed ? "#232334" : "transparent",
             })}
           >
-            <Text className="text-text-primary text-lg">Delete</Text>
+            <Text className="text-text-primary text-lg font-Poppins-Medium">Delete</Text>
           </Pressable>
           <Pressable
             style={({ pressed }) => ({
@@ -60,7 +60,7 @@ const BottomSheet = ({
               backgroundColor: pressed ? "#232334" : "transparent",
             })}
           >
-            <Text className="text-text-primary text-lg">Add to favorites</Text>
+            <Text className="text-text-primary text-lg font-Poppins-Medium">Add to favorites</Text>
           </Pressable>
         </View>
       </Pressable>

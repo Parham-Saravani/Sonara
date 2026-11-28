@@ -1,4 +1,4 @@
-import { View, Text, Pressable, Image } from "react-native";
+import { View, Text, Pressable, Image, Alert } from "react-native";
 import { AudioLines, EllipsisVertical } from "lucide-react-native";
 import useCurrentMusic from "@/Store/CurrentMusicStore";
 import type { ModalContentType, MusicType } from "@/Types/types";
@@ -11,12 +11,20 @@ type MusicProps = MusicType & {
 
 const Music = ({ uri, detail, asset, setBottomSheetContent }: MusicProps) => {
   const isActive = useCurrentMusic((state) => state.currentMusic?.uri === uri);
-  const { playMusicHander } = useAudioContext();
+  const { playMusicHander, player, playerStatus } = useAudioContext();
 
   return (
     <Pressable
       onPress={() => {
-        playMusicHander({ uri, detail, asset });
+        if (isActive) {
+          if (playerStatus.playing) {
+            player.pause();
+          } else {
+            player.play();
+          }
+        } else {
+          playMusicHander({ uri, detail, asset });
+        }
       }}
       style={({ pressed }) => ({
         width: "100%",
@@ -42,20 +50,20 @@ const Music = ({ uri, detail, asset, setBottomSheetContent }: MusicProps) => {
         )}
         <View>
           <Text
-            className={`${isActive ? "text-accent-primary" : "text-text-primary"} w-55 text-[13px]`}
+            className={`${isActive ? "text-accent-primary" : "text-text-primary"} w-55 text-[13px] font-Poppins-Medium`}
             numberOfLines={1}
           >
             {detail.metadata.name}
           </Text>
           <Text
-            className="text-text-secondary w-45 text-[11px]"
+            className="text-text-secondary w-45 text-[11px] font-Poppins-Regular"
             numberOfLines={1}
           >
             {detail.metadata.artist}
           </Text>
         </View>
       </View>
-      <View className="flex-row gap-3">
+      <View className="flex-row gap-3 items-center">
         {isActive && <AudioLines size={23} color="#8b5cf6" />}
         <Pressable
           onPress={() => setBottomSheetContent({ asset, isModalVisible: true })}
@@ -63,7 +71,7 @@ const Music = ({ uri, detail, asset, setBottomSheetContent }: MusicProps) => {
             backgroundColor: pressed ? "rgba(24, 24, 36, 0.5)" : "transparent",
             borderRadius: 7,
             width: 40,
-            height:40,
+            height: 40,
             justifyContent: "center",
             alignItems: "center",
             paddingBlock: 5,
