@@ -31,6 +31,12 @@ const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
   const allMusics = useAllMusics((state) => state.allMusics);
 
   useEffect(() => {
+    if (playerStatus.didJustFinish) {
+      moveToNextMusic();
+    }
+  }, [playerStatus.didJustFinish]);
+
+  useEffect(() => {
     if (currentMusic) {
       player.replace(currentMusic.uri);
     }
