@@ -1,11 +1,11 @@
 import { View, Text, Pressable, Image } from "react-native";
-import { EllipsisVertical } from "lucide-react-native";
+import { AudioLines, EllipsisVertical } from "lucide-react-native";
 import useCurrentMusic from "@/Store/CurrentMusicStore";
 import type { MusicType } from "@/Types/types";
 import useAudioContext from "@/Hooks/useAudioContext";
 
 const Music = ({ uri, detail }: MusicType) => {
-  const setCurrentMusic = useCurrentMusic((state) => state.setCurrentMusic);
+  const currentMusic = useCurrentMusic((state) => state.currentMusic);
   const { playMusicHander } = useAudioContext();
 
   return (
@@ -22,7 +22,10 @@ const Music = ({ uri, detail }: MusicType) => {
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
-        backgroundColor: pressed ? "rgba(24, 24, 36, 0.3)" : "transparent",
+        backgroundColor:
+          pressed || currentMusic?.uri === uri
+            ? "rgba(24, 24, 36, 0.3)"
+            : "transparent",
       })}
     >
       <View className="flex-row gap-4.5 items-center">
@@ -36,7 +39,7 @@ const Music = ({ uri, detail }: MusicType) => {
         )}
         <View>
           <Text
-            className="text-text-primary w-55 text-[13px]"
+            className={`${currentMusic?.uri === uri ? "text-accent-primary" : "text-text-primary"} w-55 text-[13px]`}
             numberOfLines={1}
           >
             {detail.metadata.name}
@@ -49,16 +52,19 @@ const Music = ({ uri, detail }: MusicType) => {
           </Text>
         </View>
       </View>
-      <Pressable
-        style={({ pressed }) => ({
-          backgroundColor: pressed ? "rgba(24, 24, 36, 0.5)" : "transparent",
-          borderRadius: 7,
-          padding: 4,
-          paddingBlock: 5,
-        })}
-      >
-        <EllipsisVertical size={16} color="#fff" />
-      </Pressable>
+      <View className="flex-row gap-3">
+        {currentMusic?.uri === uri && <AudioLines size={23} color="#8b5cf6" />}
+        <Pressable
+          style={({ pressed }) => ({
+            backgroundColor: pressed ? "rgba(24, 24, 36, 0.5)" : "transparent",
+            borderRadius: 7,
+            padding: 4,
+            paddingBlock: 5,
+          })}
+        >
+          <EllipsisVertical size={16} color="#fff" />
+        </Pressable>
+      </View>
     </Pressable>
   );
 };
