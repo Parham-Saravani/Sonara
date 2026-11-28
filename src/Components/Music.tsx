@@ -3,9 +3,10 @@ import { AudioLines, EllipsisVertical } from "lucide-react-native";
 import useCurrentMusic from "@/Store/CurrentMusicStore";
 import type { MusicType } from "@/Types/types";
 import useAudioContext from "@/Hooks/useAudioContext";
+import { memo } from "react";
 
 const Music = ({ uri, detail }: MusicType) => {
-  const currentMusic = useCurrentMusic((state) => state.currentMusic);
+  const isActive = useCurrentMusic((state) => state.currentMusic?.uri === uri);
   const { playMusicHander } = useAudioContext();
 
   return (
@@ -18,14 +19,12 @@ const Music = ({ uri, detail }: MusicType) => {
         height: 70,
         borderRadius: 10,
         paddingInline: 9,
-        paddingBlock: 20,
+        paddingBlock: 6,
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
         backgroundColor:
-          pressed || currentMusic?.uri === uri
-            ? "rgba(24, 24, 36, 0.3)"
-            : "transparent",
+          pressed || isActive ? "rgba(24, 24, 36, 0.3)" : "transparent",
       })}
     >
       <View className="flex-row gap-4.5 items-center">
@@ -39,7 +38,7 @@ const Music = ({ uri, detail }: MusicType) => {
         )}
         <View>
           <Text
-            className={`${currentMusic?.uri === uri ? "text-accent-primary" : "text-text-primary"} w-55 text-[13px]`}
+            className={`${isActive ? "text-accent-primary" : "text-text-primary"} w-55 text-[13px]`}
             numberOfLines={1}
           >
             {detail.metadata.name}
@@ -53,7 +52,7 @@ const Music = ({ uri, detail }: MusicType) => {
         </View>
       </View>
       <View className="flex-row gap-3">
-        {currentMusic?.uri === uri && <AudioLines size={23} color="#8b5cf6" />}
+        {isActive && <AudioLines size={23} color="#8b5cf6" />}
         <Pressable
           style={({ pressed }) => ({
             backgroundColor: pressed ? "rgba(24, 24, 36, 0.5)" : "transparent",
@@ -69,4 +68,4 @@ const Music = ({ uri, detail }: MusicType) => {
   );
 };
 
-export default Music;
+export default memo(Music);

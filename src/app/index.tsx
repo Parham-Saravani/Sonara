@@ -9,21 +9,27 @@ import { useEffect, useState } from "react";
 import { requestPermissionsAsync } from "expo-media-library";
 import * as MediaLibrary from "expo-media-library";
 import useMusics from "@/Hooks/useMusics";
+import { MusicType } from "@/Types/types";
 
 export default function Index() {
+  const [musics, setMusics] = useState<MusicType[]>([]);
+  const [allMusics, setAllMusics] = useState<MusicType[]>([]);
   const [loading, setLoading] = useState(true);
   const SafeAreaView = styled(RNsafeArea);
-  const [permissionResponse, requestPermission] = MediaLibrary.usePermissions({
+
+  const [_, requestPermission] = MediaLibrary.usePermissions({
     writeOnly: false,
     granularPermissions: ["audio"],
   });
-  const { musics, allMusics, takeMusics } = useMusics();
+  const { takeMusics } = useMusics();
 
   useEffect(() => {
     (async () => {
       const permission = await requestPermission();
       if (permission.granted) {
-        await takeMusics();
+        const musics = await takeMusics();
+        setMusics(musics);
+        setAllMusics(musics);
         setLoading(false);
       } else {
         Alert.alert(
@@ -33,6 +39,7 @@ export default function Index() {
       }
     })();
   }, []);
+
   return (
     <SafeAreaView className="relative bg-bg-primary flex-1 pt-5 pl-4 pr-4 items-center">
       <PageHeader>
@@ -40,11 +47,11 @@ export default function Index() {
           All Songs
         </Text>
       </PageHeader>
-      <Search allMusics={allMusics} />
+      <Search allMusics={allMusics} setMusics={setMusics} />
       {/* <QuickAccess /> */}
       <MusicContainer
-        setLoading={setLoading}
         musics={musics}
+        setLoading={setLoading}
         loading={loading}
       />
 

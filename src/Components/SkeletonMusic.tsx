@@ -3,7 +3,7 @@ import React from "react";
 
 const SkeletonMusic = () => {
   return (
-    <View className="w-full h-20 rounded-xl pt-1.5 pb-1.5 flex-row justify-between items-center">
+    <View className="w-full h-20 rounded-xl pt-1.5 pb-1.5 pr-2 pl-2 flex-row justify-between items-center">
       <View className="flex-row gap-4.5 items-center">
         <View className="rounded-2xl bg-gray-700 animate-pulse w-15 h-15"></View>
         <View className="gap-2">

@@ -19,11 +19,11 @@ const MusicContainer = ({
 }: MusicContainerProps) => {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const { takeMusics } = useMusics();
-  
+
   const onRefresh = async () => {
     setLoading(true);
     setIsRefreshing(true);
-    await takeMusics();
+    const musics = await takeMusics();
     setIsRefreshing(false);
     setLoading(false);
   };
@@ -33,7 +33,7 @@ const MusicContainer = ({
       <FlatList
         style={{ marginTop: 10 }}
         data={Array.from({ length: 9 })}
-        renderItem={({ item }) => <SkeletonMusic />}
+        renderItem={() => <SkeletonMusic />}
       ></FlatList>
     );
   }
@@ -45,6 +45,8 @@ const MusicContainer = ({
       style={{ width: "100%" }}
       contentContainerStyle={{ paddingBottom: 70 }}
       data={musics}
+      initialNumToRender={8}
+      removeClippedSubviews={true}
       renderItem={({ item }) => <Music {...item} />}
       keyExtractor={(item, index) => item.uri.toString()}
       className="mt-6 pb-20"
