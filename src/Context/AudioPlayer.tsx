@@ -27,6 +27,9 @@ const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
   const playerStatus = useAudioPlayerStatus(player);
 
   useEffect(() => {
+    if (currentMusic) {
+      player.replace(currentMusic.uri);
+    }
     (async () => {
       await setAudioModeAsync({
         playsInSilentMode: true,
@@ -40,7 +43,6 @@ const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     setCurrentMusic({ uri, detail });
     player.replace(uri);
     player.play();
-    console.log(playerStatus);
 
     player.setActiveForLockScreen(true, {
       title: currentMusic?.detail.metadata.name,

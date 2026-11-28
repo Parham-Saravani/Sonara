@@ -45,11 +45,15 @@ const player = () => {
 
       <View className="w-full relative">
         <Slider
+          onValueChange={(value) => {
+            player.seekTo(value);
+          }}
+          step={0.01}
           value={playerStatus.currentTime}
           style={{ width: "100%", height: 20, marginTop: 40 }}
-          minimumValue={playerStatus.currentTime}
+          minimumValue={0}
           maximumValue={playerStatus.duration}
-          minimumTrackTintColor="#FFFFFF"
+          minimumTrackTintColor="#8b5cf6"
           maximumTrackTintColor="gray"
           thumbSize={15}
         />
