@@ -28,11 +28,11 @@ It allows users to browse audio files stored on their devices, explore music met
 
 ### Home Screen
 
-<!-- ![Sonara Home](Images/Home.png) -->
+![Sonara Home](Images/Home.jpg)
 
 ### Music Player
 
-<!-- ![Sonara Player](Images/Player.png) -->
+![Sonara Player](Images/Player.jpg)
 
 ---
 
@@ -66,7 +66,6 @@ It allows users to browse audio files stored on their devices, explore music met
 - Responsive layouts for different screen sizes
 
 ---
-
 
 ## 🎯 Project Goals
 

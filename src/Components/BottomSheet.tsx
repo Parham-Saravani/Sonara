@@ -50,21 +50,27 @@ const BottomSheet = ({
     <Modal
       transparent
       visible={bottomSheetContent.isModalVisible}
-      animationType="slide"
+      animationType="fade"
     >
-      <Pressable
-        onPress={() =>
-          setBottomSheetContent({
-            uri: null,
-            asset: null,
-            isModalVisible: false,
-          })
-        }
-        className={`justify-end items-center flex-1 transition-colors duration-300`}
-      >
+      <View className="justify-end items-center flex-1">
+        <Pressable
+          className="absolute bg-black/50 inset-0"
+          onPress={() =>
+            setBottomSheetContent({
+              uri: null,
+              asset: null,
+              isModalVisible: false,
+            })
+          }
+        ></Pressable>
         <View
-          style={{ bottom: inset.bottom }}
-          className={`rounded-3xl w-[370px] bg-bg-surface p-4`}
+          style={{
+            bottom: inset.bottom,
+            borderRadius: 20,
+            width: 350,
+            padding: 16,
+            backgroundColor: "#181824",
+          }}
         >
           <Pressable
             onPress={deleteMusicHandler}
@@ -90,7 +96,7 @@ const BottomSheet = ({
             </Text>
           </Pressable>
         </View>
-      </Pressable>
+      </View>
     </Modal>
   );
 };

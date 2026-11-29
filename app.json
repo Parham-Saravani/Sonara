@@ -4,7 +4,7 @@
       "policy": "appVersion"
     },
     "updates": {
-      "url": "https://u.expo.dev/353cf0e3-1da0-401a-b77b-1d34eb8243e5"
+      "url": "https://u.expo.dev/16da490c-0216-47cd-988b-d9633df22ce7"
     },
     "name": "Sonara",
     "slug": "Sonara",
@@ -24,7 +24,25 @@
         "monochromeImage": "./assets/images/appIcon.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.Sonara"
+      "package": "com.anonymous.Sonara",
+      "permissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
     },
     "web": {
       "output": "server",
@@ -65,7 +83,7 @@
         }
       },
       "eas": {
-        "projectId": "353cf0e3-1da0-401a-b77b-1d34eb8243e5"
+        "projectId": "16da490c-0216-47cd-988b-d9633df22ce7"
       }
     }
   }

@@ -11,7 +11,6 @@ import useMusics from "@/Hooks/useMusics";
 import { ModalContentType, MusicType } from "@/Types/types";
 import BottomSheet from "@/Components/BottomSheet";
 import useAllMusics from "@/Store/AllMusicsStore";
-import QuickAccess from "@/Components/QuickAccess";
 
 export default function Index() {
   const [musics, setMusics] = useState<MusicType[]>([]);
@@ -37,13 +36,11 @@ export default function Index() {
         if (!permission.granted) {
           return;
         }
-
         const musics = await takeMusics();
-
         setMusics(musics);
         setAllMusics(musics);
       } catch (error) {
-        Alert.alert(`${error}`);
+        Alert.alert(String(error));
       }
     })();
   }, []);
@@ -56,7 +53,7 @@ export default function Index() {
         </Text>
       </PageHeader>
       <Search setMusics={setMusics} />
-      <QuickAccess />
+      {/* <QuickAccess /> */}
       <MusicContainer
         setBottomSheetContent={setBottomSheetContent}
         musics={musics}
