@@ -4,13 +4,13 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ColorSchemeName } from "react-native";
 
 type useThemeType = {
-  theme: ColorSchemeName;
+  theme: ColorSchemeName | null;
   setTheme: (value: "dark" | "light") => void;
 };
 const useThemeStore = create<useThemeType>()(
   persist(
     (set) => ({
-      theme: "light",
+      theme: null,
       setTheme: (value) => set((state) => ({ theme: value })),
     }),
     {

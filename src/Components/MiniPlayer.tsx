@@ -16,10 +16,10 @@ const MiniPlayer = () => {
   return (
     <Pressable
       onPress={() => router.push("/player")}
-      className={`${theme === "dark" ? "bg-bg-dark-surface border-border-dark/30 " : "bg-bg-light-surface border-border-light"} w-102  h-18 rounded-2xl absolute p-4 pr-6 flex-row transition-all duration-300 justify-between items-center border`}
+      className={`${theme === "dark" ? "bg-bg-dark-surface border-border-dark/30 " : "bg-bg-light-surface border-border-light"} w-100 left-0 right-0 h-18 rounded-2xl absolute p-4 pr-10 flex-row transition-all duration-300 justify-between items-center border`}
       style={{
-        bottom: currentSong ? insest.bottom + 65 : -100,
-        marginHorizontal: 16,
+        bottom: currentSong ? insest.bottom + 72 : -100,
+        marginHorizontal: 17,
       }}
     >
       <View className="flex-row gap-4.5 items-center">
@@ -46,9 +46,10 @@ const MiniPlayer = () => {
           </Text>
         </View>
       </View>
-      <View className="flex-row gap-5">
+      <View className="flex-row gap-2">
         {playerStatus.playing ? (
           <Pressable
+            className="w-10 h-10 justify-center items-center"
             onPress={() => {
               player.pause();
             }}
@@ -61,6 +62,7 @@ const MiniPlayer = () => {
           </Pressable>
         ) : (
           <Pressable
+            className="w-10 h-10 justify-center items-center"
             onPress={() => {
               player.play();
             }}
@@ -73,7 +75,10 @@ const MiniPlayer = () => {
           </Pressable>
         )}
 
-        <Pressable onPress={moveToNextMusic}>
+        <Pressable
+          className="w-10 h-10 justify-center items-center"
+          onPress={moveToNextMusic}
+        >
           <SkipForward
             size={20}
             fill={`${theme === "dark" ? "#fff" : "black"}`}

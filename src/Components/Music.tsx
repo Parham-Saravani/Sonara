@@ -1,19 +1,17 @@
 import { View, Text, Pressable, Image } from "react-native-css/components";
 import { AudioLines, EllipsisVertical } from "lucide-react-native";
 import useCurrentMusic from "@/Store/CurrentMusicStore";
-import type { ModalContentType, MusicType } from "@/Types/types";
+import type { MusicType } from "@/Types/types";
 import useAudioContext from "@/Hooks/useAudioContext";
-import { Dispatch, memo, SetStateAction } from "react";
 import useThemeStore from "@/Store/ThemeStore";
 
-type MusicProps = MusicType & {
-  setBottomSheetContent?: Dispatch<SetStateAction<ModalContentType>>;
-};
-
-const Music = ({ uri, detail, asset, setBottomSheetContent }: MusicProps) => {
+const Music = ({ uri, detail, asset }: MusicType) => {
   const isActive = useCurrentMusic((state) => state.currentMusic?.uri === uri);
   const { playMusicHander, player, playerStatus } = useAudioContext();
   const theme = useThemeStore((state) => state.theme);
+  const setBottomSheetContent = useCurrentMusic(
+    (state) => state.setBottomSheetContent,
+  );
 
   return (
     <Pressable
@@ -76,7 +74,7 @@ const Music = ({ uri, detail, asset, setBottomSheetContent }: MusicProps) => {
         {isActive && <AudioLines size={23} color="#8b5cf6" />}
         <Pressable
           onPress={() =>
-            setBottomSheetContent!({ detail, uri, asset, isModalVisible: true })
+            setBottomSheetContent({ detail, uri, asset, isModalVisible: true })
           }
           style={({ pressed }) => ({
             backgroundColor: pressed
@@ -102,4 +100,4 @@ const Music = ({ uri, detail, asset, setBottomSheetContent }: MusicProps) => {
   );
 };
 
-export default memo(Music);
+export default Music;

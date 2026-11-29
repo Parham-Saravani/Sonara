@@ -1,42 +1,38 @@
-import { ModalContentType, MusicType } from "@/Types/types";
-import { Dispatch, SetStateAction } from "react";
 import { View, Text, Modal, Pressable } from "react-native-css/components";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as MediaLibrary from "expo-media-library";
 import useMusics from "@/Hooks/useMusics";
-import player from "@/app/player";
 import useAudioContext from "@/Hooks/useAudioContext";
 import useCurrentMusic from "@/Store/CurrentMusicStore";
 import useThemeStore from "@/Store/ThemeStore";
 import useFavoritePlaylist from "@/Store/FavoritePlaylistStore";
+import useAllMusics from "@/Store/AllMusicsStore";
+import { useEffect } from "react";
 
-type BottomSheetProps = {
-  bottomSheetContent: ModalContentType;
-  setMusics: Dispatch<SetStateAction<MusicType[]>>;
-  setBottomSheetContent: Dispatch<SetStateAction<ModalContentType>>;
-};
-
-const BottomSheet = ({
-  bottomSheetContent,
-  setMusics,
-  setBottomSheetContent,
-}: BottomSheetProps) => {
+const BottomSheet = () => {
   const inset = useSafeAreaInsets();
   const { takeMusics } = useMusics();
   const { player } = useAudioContext();
   const currentMusic = useCurrentMusic((state) => state.currentMusic);
+  const setAllMusics = useAllMusics((state) => state.setAllMusics);
   const setCurrentMusic = useCurrentMusic((state) => state.setCurrentMusic);
   const theme = useThemeStore((state) => state.theme);
   const addToFavorites = useFavoritePlaylist((state) => state.addToFavorite);
+  const bottomSheetContent = useCurrentMusic(
+    (state) => state.bottomSheetContent,
+  );
+  const setBottomSheetContent = useCurrentMusic(
+    (state) => state.setBottomSheetContent,
+  );
 
   const deleteMusicHandler = async () => {
-    if (bottomSheetContent.asset) {
+    if (bottomSheetContent!.asset) {
       try {
-        if (bottomSheetContent.uri === currentMusic?.uri) {
+        if (bottomSheetContent!.uri === currentMusic?.uri) {
           setCurrentMusic(null);
           player.pause();
         }
-        await MediaLibrary.Asset.delete([bottomSheetContent.asset]);
+        await MediaLibrary.Asset.delete([bottomSheetContent!.asset]);
         setBottomSheetContent({
           detail: null,
           uri: null,
@@ -44,7 +40,7 @@ const BottomSheet = ({
           isModalVisible: false,
         });
         const songs = await takeMusics();
-        setMusics(songs);
+        setAllMusics(songs);
       } catch (error) {
         setBottomSheetContent({
           detail: null,
@@ -57,9 +53,9 @@ const BottomSheet = ({
   };
   const addToFavoriteHandler = () => {
     addToFavorites({
-      uri: bottomSheetContent.uri!,
-      asset: bottomSheetContent.asset!,
-      detail: bottomSheetContent.detail!,
+      uri: bottomSheetContent!.uri!,
+      asset: bottomSheetContent!.asset!,
+      detail: bottomSheetContent!.detail!,
     });
   };
 
@@ -88,7 +84,7 @@ const BottomSheet = ({
         ></Pressable>
         <View
           style={{
-            bottom: inset.bottom,
+            bottom: inset.bottom + 10,
             borderRadius: 20,
             width: 350,
             padding: 16,

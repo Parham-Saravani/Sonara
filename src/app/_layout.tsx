@@ -14,6 +14,7 @@ import useThemeStore from "@/Store/ThemeStore";
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const setTheme = useThemeStore((state) => state.setTheme);
+  const theme = useThemeStore((state) => state.theme);
 
   const [loaded, error] = useFonts({
     "Poppins-Black": require("../../assets/fonts/Poppins-Black.ttf"),
@@ -41,14 +42,13 @@ export default function RootLayout() {
         const musics = await takeMusics();
         setAllMusics(musics);
       } catch (error) {
-        console.log(error);
         Alert.alert(String(error));
       }
     })();
   }, []);
 
   useEffect(() => {
-    if (colorScheme) {
+    if (colorScheme && !theme) {
       setTheme(colorScheme);
     }
   }, [colorScheme]);

@@ -1,3 +1,4 @@
+import BottomSheet from "@/Components/BottomSheet";
 import MiniPlayer from "@/Components/MiniPlayer";
 import TabIcon from "@/Components/TabIcon";
 import useThemeStore from "@/Store/ThemeStore";
@@ -21,8 +22,9 @@ const _layout = () => {
             width: 350,
             paddingTop: 8,
             position: "absolute",
+            shadowColor: "transparent",
             height: 60,
-            bottom: insets.bottom,
+            bottom: insets.bottom + 7,
             borderWidth: 1,
             marginHorizontal: 17,
             borderColor: theme === "dark" ? "#3434484D" : "#e2e2ec",
@@ -73,6 +75,7 @@ const _layout = () => {
         />
       </Tabs>
       <MiniPlayer />
+      <BottomSheet />
     </>
   );
 };
