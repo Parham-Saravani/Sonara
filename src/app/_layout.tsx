@@ -2,6 +2,12 @@ import { Stack } from "expo-router";
 import "../../global.css";
 import AudioPlayerContext from "@/Context/AudioPlayer";
 import { useFonts } from "expo-font";
+import { Alert } from "react-native-css/components";
+import { useEffect, useState } from "react";
+import useMusics from "@/Hooks/useMusics";
+import useAllMusics from "@/Store/AllMusicsStore";
+import { requestPermissionsAsync } from "expo-media-library";
+import * as MediaLibrary from "expo-media-library";
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -12,6 +18,28 @@ export default function RootLayout() {
     "Poppins-SemiBold": require("../../assets/fonts/Poppins-SemiBold.ttf"),
   });
 
+  const { takeMusics } = useMusics();
+  const setAllMusics = useAllMusics((state) => state.setAllMusics);
+  const [_, requestPermission] = MediaLibrary.usePermissions({
+    writeOnly: false,
+    granularPermissions: ["audio"],
+  });
+  useEffect(() => {
+    (async () => {
+      try {
+        requestPermissionsAsync();
+        const permission = await requestPermission();
+        if (!permission.granted) {
+          return;
+        }
+        const musics = await takeMusics();
+        setAllMusics(musics);
+      } catch (error) {
+        console.log(error);
+        Alert.alert(String(error));
+      }
+    })();
+  }, []);
   return (
     <AudioPlayerContext>
       <Stack screenOptions={{ headerShown: false }} />

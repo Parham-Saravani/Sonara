@@ -5,6 +5,8 @@
 @import "nativewind/theme";
 
 @theme {
+
+  /* Dark Theme */
   --color-bg-primary: #0d0d14;
   --color-bg-surface: #181824;
   --color-bg-surface-elevated: #232334;
@@ -15,6 +17,20 @@
 
   --color-accent-primary: #8b5cf6;
   --color-accent-secondary: #ec4899;
+
+  /* Light Theme */
+  /* --color-bg-primary: #f7f7fc;
+  --color-bg-surface: #ffffff;
+  --color-bg-surface-elevated: #f0f0f7;
+
+  --color-border: #e2e2ec;
+
+  --color-text-primary: #171725;
+  --color-text-secondary: #66667a;
+  --color-text-muted: #9292a5;
+
+  --color-accent-primary: #7c3aed;
+  --color-accent-secondary: #db2777; */
 
   --font-Poppins-Black: "Poppins-Black";
   --font-Poppins-Bold: "Poppins-Bold";

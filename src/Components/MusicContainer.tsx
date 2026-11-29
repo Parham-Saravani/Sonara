@@ -45,7 +45,7 @@ const MusicContainer = ({
       onRefresh={onRefresh}
       showsVerticalScrollIndicator={false}
       style={{ width: "100%" }}
-      contentContainerStyle={{ paddingBottom: 70 }}
+      contentContainerStyle={{ paddingBottom: 140 }}
       data={musics}
       initialNumToRender={8}
       renderItem={({ item }) => (
