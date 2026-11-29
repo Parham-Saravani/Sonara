@@ -76,7 +76,7 @@ const Music = ({ uri, detail, asset, setBottomSheetContent }: MusicProps) => {
         {isActive && <AudioLines size={23} color="#8b5cf6" />}
         <Pressable
           onPress={() =>
-            setBottomSheetContent1({ detail, uri, asset, isModalVisible: true })
+            setBottomSheetContent!({ detail, uri, asset, isModalVisible: true })
           }
           style={({ pressed }) => ({
             backgroundColor: pressed

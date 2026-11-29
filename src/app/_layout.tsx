@@ -48,7 +48,6 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
-    console.log(colorScheme);
     if (colorScheme) {
       setTheme(colorScheme);
     }

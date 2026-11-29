@@ -19,7 +19,7 @@ const MiniPlayer = () => {
       className={`${theme === "dark" ? "bg-bg-dark-surface border-border-dark/30 " : "bg-bg-light-surface border-border-light"} w-102  h-18 rounded-2xl absolute p-4 pr-6 flex-row transition-all duration-300 justify-between items-center border`}
       style={{
         bottom: currentSong ? insest.bottom + 65 : -100,
-        marginHorizontal: 14,
+        marginHorizontal: 16,
       }}
     >
       <View className="flex-row gap-4.5 items-center">

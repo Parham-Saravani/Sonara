@@ -18,6 +18,7 @@ const _layout = () => {
             alignItems: "center",
           },
           tabBarStyle: {
+            width: 350,
             paddingTop: 8,
             position: "absolute",
             height: 60,

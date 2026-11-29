@@ -13,13 +13,13 @@ function useMusics() {
       .eq(AssetField.MEDIA_TYPE, MediaType.AUDIO)
       .exe();
 
-    const songs: MusicType[] = await Promise.all(
-      files.map(async (asset) => {
-        const uri = await asset.getUri();
-        const data = await getAudioMetadata(uri, ["artist", "name", "artwork"]);
-        return { uri: uri, detail: data, asset };
-      }),
-    );
+    const songs: MusicType[] = [];
+
+    for (let asset of files) {
+      const uri = await asset.getUri();
+      const data = await getAudioMetadata(uri, ["artist", "name", "artwork"]);
+      songs.push({ uri: uri, detail: data, asset });
+    }
     setAllMusics(songs);
     setLoading(false);
     return songs;
