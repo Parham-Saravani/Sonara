@@ -3,6 +3,7 @@ import { Pressable, TextInput, View } from "react-native-css/components";
 import { X } from "lucide-react-native";
 import { MusicType } from "@/Types/types";
 import useAllMusics from "@/Store/AllMusicsStore";
+import useThemeStore from "@/Store/ThemeStore";
 
 type SearchProps = {
   setMusics: Dispatch<SetStateAction<MusicType[]>>;
@@ -10,6 +11,7 @@ type SearchProps = {
 const Search = ({ setMusics }: SearchProps) => {
   const [searchText, setSearchText] = useState("");
   const allMusics = useAllMusics((state) => state.allMusics);
+  const theme = useThemeStore((state) => state.theme);
 
   useEffect(() => {
     if (allMusics) {
@@ -26,7 +28,7 @@ const Search = ({ setMusics }: SearchProps) => {
   return (
     <View className="w-full">
       <TextInput
-        className="font-Poppins-Regular placeholder:font-Poppins-Regular bg-bg-surface/30 relative border w-full placeholder:text-text-secondary h-15 border-border/30 rounded-3xl mt-5 text-[13px] text-text-secondary pl-4 pr-14"
+        className={`font-Poppins-Regular placeholder:font-Poppins-Regular relative border w-full h-15 ${theme === "dark" ? "border-border-dark/30 placeholder:text-text-dark-secondary bg-bg-dark-surface/30" : "border-border-light placeholder:text-text-light-secondary bg-bg-light-surface"} rounded-2xl mt-5 text-[13px] text-text-secondary pl-4 pr-14`}
         placeholder="Search songs"
         value={searchText}
         onChangeText={setSearchText}
@@ -35,7 +37,13 @@ const Search = ({ setMusics }: SearchProps) => {
         <Pressable
           onPress={() => setSearchText("")}
           style={({ pressed }) => ({
-            backgroundColor: pressed ? "#232534" : "#232334",
+            backgroundColor: pressed
+              ? theme === "dark"
+                ? "#232534"
+                : "#f0f0f7"
+              : theme === "dark"
+                ? "#232334"
+                : "#f0f0f7",
             position: "absolute",
             right: 10,
             top: 30,
@@ -43,7 +51,7 @@ const Search = ({ setMusics }: SearchProps) => {
             padding: 3,
           })}
         >
-          <X size={20} color="#fff" />
+          <X size={20} color={`${theme === "dark" ? "#fff" : "black"}`} />
         </Pressable>
       )}
     </View>

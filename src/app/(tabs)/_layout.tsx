@@ -1,18 +1,19 @@
 import MiniPlayer from "@/Components/MiniPlayer";
 import TabIcon from "@/Components/TabIcon";
+import useThemeStore from "@/Store/ThemeStore";
 import { Tabs } from "expo-router";
 import { Library, ListMusic, Settings } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const _layout = () => {
   const insets = useSafeAreaInsets();
+  const theme = useThemeStore((state) => state.theme);
 
   return (
     <>
       <Tabs
         screenOptions={{
           headerShown: false,
-          tabBarShowLabel: false,
           tabBarIconStyle: {
             alignItems: "center",
           },
@@ -23,8 +24,8 @@ const _layout = () => {
             bottom: insets.bottom,
             borderWidth: 1,
             marginHorizontal: 17,
-            borderColor: "#3434484D",
-            backgroundColor: "#181824",
+            borderColor: theme === "dark" ? "#3434484D" : "#e2e2ec",
+            backgroundColor: theme === "dark" ? "#181824" : "#ffffff",
             borderRadius: 15,
             borderTopWidth: 1,
           },
@@ -35,7 +36,10 @@ const _layout = () => {
           options={{
             tabBarIcon: ({ focused }) => (
               <TabIcon focused={focused}>
-                <ListMusic color="#fff" />
+                <ListMusic
+                  size={20}
+                  color={`${theme === "dark" ? "#fff" : focused ? "#fff" : "black"}`}
+                />
               </TabIcon>
             ),
           }}
@@ -45,7 +49,10 @@ const _layout = () => {
           options={{
             tabBarIcon: ({ focused }) => (
               <TabIcon focused={focused}>
-                <Library color="#fff" />
+                <Library
+                  size={20}
+                  color={`${theme === "dark" ? "#fff" : focused ? "#fff" : "black"}`}
+                />
               </TabIcon>
             ),
           }}
@@ -55,7 +62,10 @@ const _layout = () => {
           options={{
             tabBarIcon: ({ focused }) => (
               <TabIcon focused={focused}>
-                <Settings color="#fff" />
+                <Settings
+                  size={20}
+                  color={`${theme === "dark" ? "#fff" : focused ? "#fff" : "black"}`}
+                />
               </TabIcon>
             ),
           }}

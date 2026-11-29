@@ -4,6 +4,7 @@ import useCurrentMusic from "@/Store/CurrentMusicStore";
 import type { ModalContentType, MusicType } from "@/Types/types";
 import useAudioContext from "@/Hooks/useAudioContext";
 import { Dispatch, memo, SetStateAction } from "react";
+import useThemeStore from "@/Store/ThemeStore";
 
 type MusicProps = MusicType & {
   setBottomSheetContent?: Dispatch<SetStateAction<ModalContentType>>;
@@ -12,6 +13,7 @@ type MusicProps = MusicType & {
 const Music = ({ uri, detail, asset, setBottomSheetContent }: MusicProps) => {
   const isActive = useCurrentMusic((state) => state.currentMusic?.uri === uri);
   const { playMusicHander, player, playerStatus } = useAudioContext();
+  const theme = useThemeStore((state) => state.theme);
 
   return (
     <Pressable
@@ -33,11 +35,17 @@ const Music = ({ uri, detail, asset, setBottomSheetContent }: MusicProps) => {
         paddingInline: 9,
         paddingBlock: 6,
         flexDirection: "row",
+        boxShadow:
+          theme === "dark" ? "0px 10px 10px , white" : "0px 10px 10px , black",
         justifyContent: "space-between",
         alignItems: "center",
         shadowColor: "red",
         backgroundColor:
-          pressed || isActive ? "rgba(24, 24, 36, 0.3)" : "transparent",
+          pressed || isActive
+            ? theme === "dark"
+              ? "rgba(24, 24, 36, 0.3)"
+              : "#ffffff"
+            : "transparent",
       })}
     >
       <View className="flex-row gap-4.5 items-center">
@@ -51,13 +59,13 @@ const Music = ({ uri, detail, asset, setBottomSheetContent }: MusicProps) => {
         )}
         <View>
           <Text
-            className={`${isActive ? "text-accent-primary" : "text-text-primary"} w-55 text-[13px] font-Poppins-Medium`}
+            className={`${isActive ? "text-accent-primary" : theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} w-55 text-[13px] font-Poppins-Medium`}
             numberOfLines={1}
           >
             {detail.metadata.name}
           </Text>
           <Text
-            className="text-text-secondary w-45 text-[11px] font-Poppins-Regular"
+            className={`${theme === "dark" ? "text-text-dark-secondary" : "text-text-light-secondary"} w-45 text-[11px] font-Poppins-Regular`}
             numberOfLines={1}
           >
             {detail.metadata.artist}
@@ -68,10 +76,14 @@ const Music = ({ uri, detail, asset, setBottomSheetContent }: MusicProps) => {
         {isActive && <AudioLines size={23} color="#8b5cf6" />}
         <Pressable
           onPress={() =>
-            setBottomSheetContent!({ uri, asset, isModalVisible: true })
+            setBottomSheetContent({ detail, uri, asset, isModalVisible: true })
           }
           style={({ pressed }) => ({
-            backgroundColor: pressed ? "rgba(24, 24, 36, 0.5)" : "transparent",
+            backgroundColor: pressed
+              ? theme === "dark"
+                ? "#232334"
+                : "#e2e2ec"
+              : "transparent",
             borderRadius: 7,
             width: 40,
             height: 40,
@@ -80,7 +92,10 @@ const Music = ({ uri, detail, asset, setBottomSheetContent }: MusicProps) => {
             paddingBlock: 5,
           })}
         >
-          <EllipsisVertical size={16} color="#fff" />
+          <EllipsisVertical
+            size={16}
+            color={`${theme === "dark" ? "#fff" : "black"}`}
+          />
         </Pressable>
       </View>
     </Pressable>

@@ -7,6 +7,8 @@ import useMusics from "@/Hooks/useMusics";
 import player from "@/app/player";
 import useAudioContext from "@/Hooks/useAudioContext";
 import useCurrentMusic from "@/Store/CurrentMusicStore";
+import useThemeStore from "@/Store/ThemeStore";
+import useFavoritePlaylist from "@/Store/FavoritePlaylistStore";
 
 type BottomSheetProps = {
   bottomSheetContent: ModalContentType;
@@ -24,6 +26,8 @@ const BottomSheet = ({
   const { player } = useAudioContext();
   const currentMusic = useCurrentMusic((state) => state.currentMusic);
   const setCurrentMusic = useCurrentMusic((state) => state.setCurrentMusic);
+  const theme = useThemeStore((state) => state.theme);
+  const addToFavorites = useFavoritePlaylist((state) => state.addToFavorite);
 
   const deleteMusicHandler = async () => {
     if (bottomSheetContent.asset) {
@@ -34,6 +38,7 @@ const BottomSheet = ({
         }
         await MediaLibrary.Asset.delete([bottomSheetContent.asset]);
         setBottomSheetContent({
+          detail: null,
           uri: null,
           asset: null,
           isModalVisible: false,
@@ -41,10 +46,27 @@ const BottomSheet = ({
         const songs = await takeMusics();
         setMusics(songs);
       } catch (error) {
-      } finally {
+        setBottomSheetContent({
+          detail: null,
+          uri: null,
+          asset: null,
+          isModalVisible: false,
+        });
       }
     }
   };
+  const addToFavoriteHandler = () => {
+    addToFavorites({
+      uri: bottomSheetContent.uri!,
+      asset: bottomSheetContent.asset!,
+      detail: bottomSheetContent.detail!,
+    });
+  };
+
+  const activities = [
+    { title: "Delete", handler: deleteMusicHandler },
+    { title: "Add to favorites", handler: addToFavoriteHandler },
+  ];
 
   return (
     <Modal
@@ -57,6 +79,7 @@ const BottomSheet = ({
           className="absolute bg-black/50 inset-0"
           onPress={() =>
             setBottomSheetContent({
+              detail: null,
               uri: null,
               asset: null,
               isModalVisible: false,
@@ -69,32 +92,29 @@ const BottomSheet = ({
             borderRadius: 20,
             width: 350,
             padding: 16,
-            backgroundColor: "#181824",
+            backgroundColor: theme === "dark" ? "#181824" : "#ffffff",
           }}
         >
-          <Pressable
-            onPress={deleteMusicHandler}
-            style={({ pressed }) => ({
-              padding: 14,
-              borderRadius: 10,
-              backgroundColor: pressed ? "#232334" : "transparent",
-            })}
-          >
-            <Text className="text-text-primary text-lg font-Poppins-Medium">
-              Delete
-            </Text>
-          </Pressable>
-          <Pressable
-            style={({ pressed }) => ({
-              padding: 14,
-              borderRadius: 10,
-              backgroundColor: pressed ? "#232334" : "transparent",
-            })}
-          >
-            <Text className="text-text-primary text-lg font-Poppins-Medium">
-              Add to favorites
-            </Text>
-          </Pressable>
+          {activities.map((item) => (
+            <Pressable
+              onPress={item.handler}
+              style={({ pressed }) => ({
+                padding: 14,
+                borderRadius: 10,
+                backgroundColor: pressed
+                  ? theme === "dark"
+                    ? "#232334"
+                    : "#f0f0f7"
+                  : "transparent",
+              })}
+            >
+              <Text
+                className={`${theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} text-lg font-Poppins-Medium`}
+              >
+                {item.title}
+              </Text>
+            </Pressable>
+          ))}
         </View>
       </View>
     </Modal>

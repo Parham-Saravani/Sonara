@@ -5,12 +5,10 @@ import { styled } from "react-native-css";
 import { SafeAreaView as RNsafeArea } from "react-native-safe-area-context";
 import MusicContainer from "@/Components/MusicContainer";
 import { useEffect, useState } from "react";
-import * as MediaLibrary from "expo-media-library";
-import useMusics from "@/Hooks/useMusics";
 import { ModalContentType, MusicType } from "@/Types/types";
 import BottomSheet from "@/Components/BottomSheet";
 import useAllMusics from "@/Store/AllMusicsStore";
-import { Pressable } from "react-native";
+import useThemeStore from "@/Store/ThemeStore";
 
 export default function Index() {
   const [musics, setMusics] = useState<MusicType[]>([]);
@@ -18,6 +16,7 @@ export default function Index() {
   const allMusics = useAllMusics((state) => state.allMusics);
   const [bottomSheetContent, setBottomSheetContent] =
     useState<ModalContentType>({
+      detail: null,
       uri: null,
       asset: null,
       isModalVisible: false,
@@ -27,15 +26,20 @@ export default function Index() {
       setMusics(allMusics);
     }
   }, []);
+  const theme = useThemeStore((state) => state.theme);
 
   return (
-    <SafeAreaView className="bg-bg-primary flex-1 pt-5 pl-4 pr-4 items-center">
+    <SafeAreaView
+      className={`${theme === "dark" ? "bg-bg-dark-primary" : "bg-bg-light-primary"} flex-1 pt-5 pl-4 pr-4 items-center`}
+    >
       <PageHeader>
-        <Text className="text-text-primary text-4xl font-bold  content-center font-Poppins-Black">
-          All Songs
+        <Text
+          className={`${theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} text-4xl font-bold  content-center font-Poppins-Black`}
+        >
+          All songs
         </Text>
-        <Pressable></Pressable>
       </PageHeader>
+
       <Search setMusics={setMusics} />
       {/* <QuickAccess /> */}
       <MusicContainer

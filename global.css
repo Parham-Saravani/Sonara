@@ -5,32 +5,29 @@
 @import "nativewind/theme";
 
 @theme {
-
   /* Dark Theme */
-  --color-bg-primary: #0d0d14;
-  --color-bg-surface: #181824;
-  --color-bg-surface-elevated: #232334;
-  --color-border: #343448;
-  --color-text-primary: #f6f6fc;
-  --color-text-secondary: #a3a3ba;
-  --color-text-muted: #707088;
+  --color-bg-dark-primary: #0d0d14;
+  --color-bg-dark-surface: #181824;
+  --color-bg-dark-surface-elevated: #232334;
+  --color-border-dark: #343448;
+  --color-text-dark-primary: #f6f6fc;
+  --color-text-dark-secondary: #a3a3ba;
+  --color-text-dark-muted: #707088;
 
   --color-accent-primary: #8b5cf6;
   --color-accent-secondary: #ec4899;
 
   /* Light Theme */
-  /* --color-bg-primary: #f7f7fc;
-  --color-bg-surface: #ffffff;
-  --color-bg-surface-elevated: #f0f0f7;
-
-  --color-border: #e2e2ec;
-
-  --color-text-primary: #171725;
-  --color-text-secondary: #66667a;
-  --color-text-muted: #9292a5;
-
-  --color-accent-primary: #7c3aed;
-  --color-accent-secondary: #db2777; */
+  --color-bg-light-primary: #f7f7fc;
+  --color-bg-light-surface: #ffffff;
+  --color-bg-light-surface-elevated: #f0f0f7;
+  --color-border-light: #e2e2ec;
+  --color-text-light-primary: #171725;
+  --color-text-light-secondary: #66667a;
+  --color-text-light-muted: #9292a5;
+  
+  --color-accent-light-primary: #7c3aed;
+  --color-accent-light-secondary: #db2777;
 
   --font-Poppins-Black: "Poppins-Black";
   --font-Poppins-Bold: "Poppins-Bold";
@@ -38,9 +35,7 @@
   --font-Poppins-Regular: "Poppins-Regular";
   --font-Poppins-SemiBold: "Poppins-SemiBold";
 }
-@utility bg-gradieng-primary {
+
+@utility bg-gradient-primary {
   background-image: linear-gradient(160deg, #8b5cf6, #ec4899);
-}
-@utility bg-gradieng-ocean {
-  background-image: linear-gradient(160deg, #3b82f6, #22d3ee);
 }

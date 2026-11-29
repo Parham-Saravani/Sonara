@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+import { Stack, useTheme } from "expo-router";
 import "../../global.css";
 import AudioPlayerContext from "@/Context/AudioPlayer";
 import { useFonts } from "expo-font";
@@ -8,8 +8,13 @@ import useMusics from "@/Hooks/useMusics";
 import useAllMusics from "@/Store/AllMusicsStore";
 import { requestPermissionsAsync } from "expo-media-library";
 import * as MediaLibrary from "expo-media-library";
+import { useColorScheme } from "react-native";
+import useThemeStore from "@/Store/ThemeStore";
 
 export default function RootLayout() {
+  const colorScheme = useColorScheme();
+  const setTheme = useThemeStore((state) => state.setTheme);
+
   const [loaded, error] = useFonts({
     "Poppins-Black": require("../../assets/fonts/Poppins-Black.ttf"),
     "Poppins-Bold": require("../../assets/fonts/Poppins-Bold.ttf"),
@@ -24,6 +29,7 @@ export default function RootLayout() {
     writeOnly: false,
     granularPermissions: ["audio"],
   });
+
   useEffect(() => {
     (async () => {
       try {
@@ -40,6 +46,14 @@ export default function RootLayout() {
       }
     })();
   }, []);
+
+  useEffect(() => {
+    console.log(colorScheme);
+    if (colorScheme) {
+      setTheme(colorScheme);
+    }
+  }, [colorScheme]);
+
   return (
     <AudioPlayerContext>
       <Stack screenOptions={{ headerShown: false }} />

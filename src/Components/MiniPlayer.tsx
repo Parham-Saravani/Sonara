@@ -4,20 +4,22 @@ import { View, Text, Pressable, Image } from "react-native-css/components";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import useAudioContext from "@/Hooks/useAudioContext";
+import useThemeStore from "@/Store/ThemeStore";
 
 const MiniPlayer = () => {
   const currentSong = useCurrentMusic((state) => state.currentMusic);
   const insest = useSafeAreaInsets();
   const router = useRouter();
   const { player, playerStatus, moveToNextMusic } = useAudioContext();
+  const theme = useThemeStore((state) => state.theme);
 
   return (
     <Pressable
       onPress={() => router.push("/player")}
-      className="bg-bg-surface w-102  h-18 rounded-2xl absolute p-4 pr-6 flex-row transition-all duration-300 justify-between items-center border border-border/30 shadow-2xl"
+      className={`${theme === "dark" ? "bg-bg-dark-surface border-border-dark/30 " : "bg-bg-light-surface border-border-light"} w-102  h-18 rounded-2xl absolute p-4 pr-6 flex-row transition-all duration-300 justify-between items-center border`}
       style={{
         bottom: currentSong ? insest.bottom + 65 : -100,
-        marginHorizontal:20
+        marginHorizontal: 14,
       }}
     >
       <View className="flex-row gap-4.5 items-center">
@@ -31,13 +33,13 @@ const MiniPlayer = () => {
         )}
         <View>
           <Text
-            className="text-text-primary w-50 text-[13px] font-Poppins-Medium"
+            className={`${theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} w-50 text-[13px] font-Poppins-Medium`}
             numberOfLines={1}
           >
             {currentSong?.detail.metadata.name}
           </Text>
           <Text
-            className="text-text-secondary text-[11px] w-40 font-Poppins-Regular"
+            className={`${theme === "dark" ? "text-text-dark-secondary" : "text-text-light-secondary"} text-[11px] w-40 font-Poppins-Regular`}
             numberOfLines={1}
           >
             {currentSong?.detail.metadata.artist}
@@ -51,7 +53,11 @@ const MiniPlayer = () => {
               player.pause();
             }}
           >
-            <Pause size={20} color="#fff" fill="#fff" />
+            <Pause
+              size={20}
+              color={`${theme === "dark" ? "#fff" : "black"}`}
+              fill={`${theme === "dark" ? "#fff" : "black"}`}
+            />
           </Pressable>
         ) : (
           <Pressable
@@ -59,12 +65,20 @@ const MiniPlayer = () => {
               player.play();
             }}
           >
-            <Play size={20} color="#fff" fill="#fff" />
+            <Play
+              size={20}
+              color={`${theme === "dark" ? "#fff" : "black"}`}
+              fill={`${theme === "dark" ? "#fff" : "black"}`}
+            />
           </Pressable>
         )}
 
         <Pressable onPress={moveToNextMusic}>
-          <SkipForward size={20} fill="#fff" color="#fff" />
+          <SkipForward
+            size={20}
+            fill={`${theme === "dark" ? "#fff" : "black"}`}
+            color={`${theme === "dark" ? "#fff" : "black"}`}
+          />
         </Pressable>
       </View>
     </Pressable>

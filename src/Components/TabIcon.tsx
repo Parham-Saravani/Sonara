@@ -8,7 +8,7 @@ type TabIconProps = {
 const TabIcon = ({ children, focused }: TabIconProps) => {
   return (
     <View
-      className={`${focused ? "bg-accent-primary" : ""} w-12 h-12 items-center justify-center rounded-full`}
+      className={`${focused ? "bg-accent-primary" : ""} w-11 h-11 items-center justify-center rounded-full`}
     >
       {children}
     </View>
