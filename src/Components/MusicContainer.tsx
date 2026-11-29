@@ -28,7 +28,9 @@ const MusicContainer = ({
     setIsRefreshing(false);
     setLoading(false);
   };
-
+  console.log(loading);
+  console.log(musics.length);
+  
   if (loading || musics.length === 0) {
     return (
       <FlatList

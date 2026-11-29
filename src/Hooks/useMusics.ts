@@ -20,8 +20,8 @@ function useMusics() {
       const data = await getAudioMetadata(uri, ["artist", "name", "artwork"]);
       songs.push({ uri: uri, detail: data, asset });
     }
-    setAllMusics(songs);
     setLoading(false);
+    setAllMusics(songs);
     return songs;
   };
   return { takeMusics };

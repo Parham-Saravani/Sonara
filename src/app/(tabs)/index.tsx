@@ -14,6 +14,7 @@ export default function Index() {
   const [musics, setMusics] = useState<MusicType[]>([]);
   const SafeAreaView = styled(RNsafeArea);
   const allMusics = useAllMusics((state) => state.allMusics);
+  const theme = useThemeStore((state) => state.theme);
   const [bottomSheetContent, setBottomSheetContent] =
     useState<ModalContentType>({
       detail: null,
@@ -21,12 +22,12 @@ export default function Index() {
       asset: null,
       isModalVisible: false,
     });
+
   useEffect(() => {
     if (allMusics) {
       setMusics(allMusics);
     }
-  }, []);
-  const theme = useThemeStore((state) => state.theme);
+  }, [allMusics]);
 
   return (
     <SafeAreaView
