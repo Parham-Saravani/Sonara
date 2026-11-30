@@ -26,7 +26,7 @@ const _layout = () => {
             height: 60,
             bottom: insets.bottom + 7,
             borderWidth: 1,
-            marginHorizontal: 17,
+            marginHorizontal: 21,
             borderColor: theme === "dark" ? "#3434484D" : "#e2e2ec",
             backgroundColor: theme === "dark" ? "#181824" : "#ffffff",
             borderRadius: 15,
