@@ -7,7 +7,6 @@ import useCurrentMusic from "@/Store/CurrentMusicStore";
 import useThemeStore from "@/Store/ThemeStore";
 import useFavoritePlaylist from "@/Store/FavoritePlaylistStore";
 import useAllMusics from "@/Store/AllMusicsStore";
-import { useEffect } from "react";
 
 const BottomSheet = () => {
   const inset = useSafeAreaInsets();
@@ -93,6 +92,7 @@ const BottomSheet = () => {
         >
           {activities.map((item) => (
             <Pressable
+              key={item.title}
               onPress={item.handler}
               style={({ pressed }) => ({
                 padding: 14,

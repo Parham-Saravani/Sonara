@@ -38,12 +38,11 @@ const Music = ({ uri, detail, asset }: MusicType) => {
         justifyContent: "space-between",
         alignItems: "center",
         shadowColor: "red",
-        backgroundColor:
-          pressed || isActive
-            ? theme === "dark"
-              ? "rgba(24, 24, 36, 0.3)"
-              : "#ffffff"
-            : "transparent",
+        backgroundColor: pressed
+          ? theme === "dark"
+            ? "rgba(24, 24, 36, 0.3)"
+            : "#ffffff"
+          : "transparent",
       })}
     >
       <View className="flex-row gap-4.5 items-center">
