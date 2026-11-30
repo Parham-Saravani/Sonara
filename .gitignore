@@ -9,6 +9,9 @@ dist/
 web-build/
 expo-env.d.ts
 
+# local temp (workaround for Hermes on Windows)
+.temp/
+
 # Native
 .kotlin/
 *.orig.*

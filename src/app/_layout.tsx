@@ -1,6 +1,5 @@
-import { Stack, useTheme } from "expo-router";
+import { Stack } from "expo-router";
 import "../../global.css";
-import AudioPlayerContext from "@/Context/AudioPlayer";
 import { useFonts } from "expo-font";
 import { Alert } from "react-native-css/components";
 import { useEffect } from "react";
@@ -9,6 +8,7 @@ import useAllMusics from "@/Store/AllMusicsStore";
 import * as MediaLibrary from "expo-media-library";
 import { useColorScheme } from "react-native";
 import useThemeStore from "@/Store/ThemeStore";
+import AudioPlayerProvider from "@/Context/AudioPlayer";
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
@@ -53,8 +53,8 @@ export default function RootLayout() {
   }, [colorScheme]);
 
   return (
-    <AudioPlayerContext>
+    <AudioPlayerProvider>
       <Stack screenOptions={{ headerShown: false }} />
-    </AudioPlayerContext>
+    </AudioPlayerProvider>
   );
 }

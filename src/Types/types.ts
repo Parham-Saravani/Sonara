@@ -1,6 +1,5 @@
-import { MetadataResponse } from "@missingcore/audio-metadata";
 import type { Asset } from "expo-media-library";
-import { AudioInfoResult } from "react-native-nitro-media-metadata";
+import type { AudioInfoResult } from "react-native-nitro-media-metadata";
 
 export type MusicType = {
   uri: string;
