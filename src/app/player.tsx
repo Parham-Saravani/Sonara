@@ -57,28 +57,46 @@ const player = () => {
     <SafeAreaView
       className={`${theme === "dark" ? "bg-bg-dark-primary" : "bg-bg-light-primary"} flex-1 pt-15 pl-7 pr-7 items-center`}
     >
-      {currentMusic?.detail.metadata.artwork ? (
+      {currentMusic?.detail.coverArt ? (
         <Image
           className="w-full h-100 rounded-3xl"
-          source={{ uri: currentMusic?.detail.metadata.artwork }}
+          source={{ uri: currentMusic?.detail.coverArt }}
         />
       ) : (
         <View className="w-full h-100 bg-gradient-primary rounded-3xl"></View>
       )}
       <View className="mt-7 items-center flex-row justify-between w-full">
         <View>
-          <Text
-            className={`${theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} font-bold text-3xl max-w-80 font-Poppins-Black`}
-            numberOfLines={1}
-          >
-            {currentMusic?.detail.metadata.name}
-          </Text>
-          <Text
-            className={`${theme === "dark" ? "text-text-dark-secondary" : "text-text-light-secondary"} text-lg max-w-65 font-Poppins-Regular`}
-            numberOfLines={1}
-          >
-            {currentMusic?.detail.metadata.artist}
-          </Text>
+          {currentMusic?.detail.title ? (
+            <Text
+              className={`${theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} font-bold text-3xl max-w-80 font-Poppins-Black`}
+              numberOfLines={1}
+            >
+              {currentMusic?.detail.title}
+            </Text>
+          ) : (
+            <Text
+              className={`${theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} font-bold text-3xl max-w-80 font-Poppins-Black`}
+              numberOfLines={1}
+            >
+              Unknown
+            </Text>
+          )}
+          {currentMusic?.detail.artist ? (
+            <Text
+              className={`${theme === "dark" ? "text-text-dark-secondary" : "text-text-light-secondary"} text-lg max-w-65 font-Poppins-Regular`}
+              numberOfLines={1}
+            >
+              {currentMusic?.detail.artist}
+            </Text>
+          ) : (
+            <Text
+              className={`${theme === "dark" ? "text-text-dark-secondary" : "text-text-light-secondary"} text-lg max-w-65 font-Poppins-Regular`}
+              numberOfLines={1}
+            >
+              Unknown artist
+            </Text>
+          )}
         </View>
         <Pressable
           className="w-12 h-12 justify-center items-center"

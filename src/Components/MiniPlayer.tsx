@@ -7,7 +7,7 @@ import useAudioContext from "@/Hooks/useAudioContext";
 import useThemeStore from "@/Store/ThemeStore";
 
 const MiniPlayer = () => {
-  const currentSong = useCurrentMusic((state) => state.currentMusic);
+  const currentMusic = useCurrentMusic((state) => state.currentMusic);
   const insest = useSafeAreaInsets();
   const router = useRouter();
   const { player, playerStatus, moveToNextMusic } = useAudioContext();
@@ -18,32 +18,50 @@ const MiniPlayer = () => {
       onPress={() => router.push("/player")}
       className={`${theme === "dark" ? "bg-bg-dark-surface border-border-dark/30 " : "bg-bg-light-surface border-border-light"} w-100 left-0 right-0 h-18 rounded-2xl absolute p-4 pr-10 flex-row transition-all duration-300 justify-between items-center border`}
       style={{
-        bottom: currentSong ? insest.bottom + 72 : -100,
+        bottom: currentMusic ? insest.bottom + 72 : -100,
         marginHorizontal: 17,
       }}
     >
       <View className="flex-row gap-4.5 items-center">
-        {currentSong?.detail.metadata.artwork ? (
+        {currentMusic?.detail.coverArt ? (
           <Image
-            source={{ uri: currentSong?.detail.metadata.artwork }}
+            source={{ uri: currentMusic?.detail.coverArt }}
             className="w-14 h-14 rounded-2xl"
           />
         ) : (
-          <View className="rounded-2xl bg-gradieng-ocean w-14 h-14"></View>
+          <View className="rounded-2xl bg-gradient-primary w-14 h-14"></View>
         )}
         <View>
-          <Text
-            className={`${theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} w-50 text-[13px] font-Poppins-Medium`}
-            numberOfLines={1}
-          >
-            {currentSong?.detail.metadata.name}
-          </Text>
-          <Text
-            className={`${theme === "dark" ? "text-text-dark-secondary" : "text-text-light-secondary"} text-[11px] w-40 font-Poppins-Regular`}
-            numberOfLines={1}
-          >
-            {currentSong?.detail.metadata.artist}
-          </Text>
+          {currentMusic?.detail.title ? (
+            <Text
+              className={`${theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} w-50 text-[13px] font-Poppins-Medium`}
+              numberOfLines={1}
+            >
+              {currentMusic?.detail.title}
+            </Text>
+          ) : (
+            <Text
+              className={`${theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} w-50 text-[13px] font-Poppins-Medium`}
+              numberOfLines={1}
+            >
+              Unknown
+            </Text>
+          )}
+          {currentMusic?.detail.artist ? (
+            <Text
+              className={`${theme === "dark" ? "text-text-dark-secondary" : "text-text-light-secondary"} text-[11px] w-40 font-Poppins-Regular`}
+              numberOfLines={1}
+            >
+              {currentMusic?.detail.artist}
+            </Text>
+          ) : (
+            <Text
+              className={`${theme === "dark" ? "text-text-dark-secondary" : "text-text-light-secondary"} text-[11px] w-40 font-Poppins-Regular`}
+              numberOfLines={1}
+            >
+              Unknown artist
+            </Text>
+          )}
         </View>
       </View>
       <View className="flex-row gap-2">

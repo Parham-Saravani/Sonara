@@ -17,8 +17,8 @@ const Search = ({ setMusics }: SearchProps) => {
     if (allMusics) {
       const filtered = allMusics.filter(
         (music) =>
-          music.detail.metadata.name?.includes(searchText) ||
-          music.detail.metadata.artist?.includes(searchText),
+          music.detail.title?.includes(searchText) ||
+          music.detail.artist?.includes(searchText),
       );
 
       setMusics(filtered);

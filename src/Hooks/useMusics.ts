@@ -1,7 +1,7 @@
 import useAllMusics from "@/Store/AllMusicsStore";
 import { MusicType } from "@/Types/types";
-import { getAudioMetadata } from "@missingcore/audio-metadata";
 import { AssetField, MediaType, Query } from "expo-media-library";
+import { getAudioInfoAsync } from "react-native-nitro-media-metadata";
 
 function useMusics() {
   const setAllMusics = useAllMusics((state) => state.setAllMusics);
@@ -14,15 +14,14 @@ function useMusics() {
       .exe();
 
     const songs: MusicType[] = [];
-
     for (let asset of files) {
       const uri = await asset.getUri();
-      const data = await getAudioMetadata(uri, ["artist", "name", "artwork"]);
+      const data = await getAudioInfoAsync(uri, {});
       songs.push({ uri: uri, detail: data, asset });
     }
     setAllMusics(songs);
     setLoading(false);
-    return songs;
+    return songs.reverse();
   };
   return { takeMusics };
 }

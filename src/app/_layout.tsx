@@ -3,10 +3,9 @@ import "../../global.css";
 import AudioPlayerContext from "@/Context/AudioPlayer";
 import { useFonts } from "expo-font";
 import { Alert } from "react-native-css/components";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import useMusics from "@/Hooks/useMusics";
 import useAllMusics from "@/Store/AllMusicsStore";
-import { requestPermissionsAsync } from "expo-media-library";
 import * as MediaLibrary from "expo-media-library";
 import { useColorScheme } from "react-native";
 import useThemeStore from "@/Store/ThemeStore";
@@ -34,7 +33,6 @@ export default function RootLayout() {
   useEffect(() => {
     (async () => {
       try {
-        requestPermissionsAsync();
         const permission = await requestPermission();
         if (!permission.granted) {
           return;
@@ -42,7 +40,8 @@ export default function RootLayout() {
         const musics = await takeMusics();
         setAllMusics(musics);
       } catch (error) {
-        Alert.alert(String(error));
+        console.log(error);
+        Alert.alert("Something happend , pleast close app.");
       }
     })();
   }, []);

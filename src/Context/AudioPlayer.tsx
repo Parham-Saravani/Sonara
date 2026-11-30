@@ -43,7 +43,6 @@ const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
       await setAudioModeAsync({
         playsInSilentMode: true,
         shouldPlayInBackground: true,
-        interruptionMode: "doNotMix",
       });
     })();
   }, []);
@@ -72,15 +71,18 @@ const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
       playMusicHander({ ...firstMusic! });
     }
   };
+
+  useEffect(() => {
+    player.setActiveForLockScreen(true, {
+      title: currentMusic?.detail.title,
+      artist: currentMusic?.detail.artist,
+    });
+  }, [currentMusic]);
+
   const playMusicHander = ({ uri, detail, asset }: MusicType) => {
     setCurrentMusic({ uri, detail, asset });
     player.replace(uri);
     player.play();
-
-    player.setActiveForLockScreen(true, {
-      title: currentMusic?.detail.metadata.name,
-      artist: currentMusic?.detail.metadata.artist,
-    });
   };
 
   return (

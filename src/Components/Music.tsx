@@ -47,27 +47,46 @@ const Music = ({ uri, detail, asset }: MusicType) => {
       })}
     >
       <View className="flex-row gap-4.5 items-center">
-        {detail.metadata.artwork ? (
+        {detail.coverArt ? (
           <Image
-            source={{ uri: detail.metadata.artwork }}
+            source={{ uri: detail.coverArt }}
             className="w-15 h-15 rounded-2xl"
           />
         ) : (
-          <View className="rounded-2xl bg-gradieng-primary w-15 h-15"></View>
+          <View className="rounded-2xl bg-gradient-primary w-15 h-15"></View>
         )}
         <View>
-          <Text
-            className={`${isActive ? "text-accent-primary" : theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} w-55 text-[13px] font-Poppins-Medium`}
-            numberOfLines={1}
-          >
-            {detail.metadata.name}
-          </Text>
-          <Text
-            className={`${theme === "dark" ? "text-text-dark-secondary" : "text-text-light-secondary"} w-45 text-[11px] font-Poppins-Regular`}
-            numberOfLines={1}
-          >
-            {detail.metadata.artist}
-          </Text>
+          {detail.title ? (
+            <Text
+              className={`${isActive ? "text-accent-primary" : theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} w-55 text-[13px] font-Poppins-Medium`}
+              numberOfLines={1}
+            >
+              {detail.title}
+            </Text>
+          ) : (
+            <Text
+              className={`${isActive ? "text-accent-primary" : theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} w-55 text-[13px] font-Poppins-Medium`}
+              numberOfLines={1}
+            >
+              Unknown
+            </Text>
+          )}
+
+          {detail.artist ? (
+            <Text
+              className={`${theme === "dark" ? "text-text-dark-secondary" : "text-text-light-secondary"} w-45 text-[11px] font-Poppins-Regular`}
+              numberOfLines={1}
+            >
+              {detail.artist}
+            </Text>
+          ) : (
+            <Text
+              className={`${theme === "dark" ? "text-text-dark-secondary" : "text-text-light-secondary"} w-45 text-[11px] font-Poppins-Regular`}
+              numberOfLines={1}
+            >
+              Unknown artist
+            </Text>
+          )}
         </View>
       </View>
       <View className="flex-row gap-3 items-center">
