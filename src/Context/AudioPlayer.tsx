@@ -9,6 +9,7 @@ import {
 import useCurrentMusic from "@/Store/CurrentMusicStore";
 import { MusicType } from "@/Types/types";
 import useAllMusics from "@/Store/AllMusicsStore";
+import createFile from "@/lib/utilities/createFile";
 
 type AudioPlayerContextType = {
   player: AudioPlayer;
@@ -16,6 +17,7 @@ type AudioPlayerContextType = {
   playMusicHander: ({ uri, detail }: MusicType) => void;
   moveToPreviousMusic: () => void;
   moveToNextMusic: () => void;
+  createLockScreenPlayer: () => void;
 };
 
 export const AudioPlayerContext = createContext<AudioPlayerContextType | null>(
@@ -72,19 +74,25 @@ const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  useEffect(() => {
-    player.setActiveForLockScreen(true, {
-      title: currentMusic?.detail.title,
-      artist: currentMusic?.detail.artist,
-    });
-  }, [currentMusic]);
-
   const playMusicHander = ({ uri, detail, asset }: MusicType) => {
     setCurrentMusic({ uri, detail, asset });
     player.replace(uri);
     player.play();
+    createLockScreenPlayer();
   };
 
+  useEffect(() => {
+    if (currentMusic) {
+      const coverUri = createFile(currentMusic?.detail.coverArt!);
+      player.setActiveForLockScreen(true, {
+        title: currentMusic?.detail.title,
+        artist: currentMusic?.detail.artist,
+        artworkUrl: coverUri,
+      });
+    }
+  }, [currentMusic]);
+
+  const createLockScreenPlayer = () => {};
   return (
     <AudioPlayerContext.Provider
       value={{
@@ -93,6 +101,7 @@ const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
         playMusicHander,
         moveToPreviousMusic,
         moveToNextMusic,
+        createLockScreenPlayer,
       }}
     >
       {children}
