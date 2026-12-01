@@ -19,8 +19,7 @@ const SafeAreaView = styled(RNSafeArea);
 
 const player = () => {
   const currentMusic = useCurrentMusic((state) => state.currentMusic);
-  const { player, playerStatus, moveToNextMusic, moveToPreviousMusic } =
-    useAudioContext();
+  const { player, playerStatus } = useAudioContext();
   const [isMusicInFavorite, setIsMusicInFavorite] = useState(false);
   const favoriteMusics = useFavoritePlaylist((state) => state.favoriteMusics);
   const addToFavorite = useFavoritePlaylist((state) => state.addToFavorite);
@@ -138,7 +137,10 @@ const player = () => {
       </View>
 
       <View className="mt-15 flex-row gap-10">
-        <Pressable onPress={moveToPreviousMusic}>
+        <Pressable onPress={() => {
+          player.previous()
+          player.play()
+        }}>
           <SkipBack
             size={40}
             color={theme === "dark" ? "#fff" : "black"}
@@ -168,7 +170,10 @@ const player = () => {
           </Pressable>
         )}
 
-        <Pressable onPress={moveToNextMusic}>
+        <Pressable onPress={() => {
+          player.next()
+          player.play()
+        }}>
           <SkipForward
             size={40}
             color={theme === "dark" ? "#fff" : "black"}

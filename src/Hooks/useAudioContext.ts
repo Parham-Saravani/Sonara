@@ -10,8 +10,6 @@ function useAudioContext() {
     player: context.player,
     playerStatus: context.playerStatus,
     playMusicHander: context.playMusicHander,
-    moveToPreviousMusic: context.moveToPreviousMusic,
-    moveToNextMusic: context.moveToNextMusic,
   };
 }
 
