@@ -7,6 +7,7 @@ import useCurrentMusic from "@/Store/CurrentMusicStore";
 import useThemeStore from "@/Store/ThemeStore";
 import useFavoritePlaylist from "@/Store/FavoritePlaylistStore";
 import useAllMusics from "@/Store/AllMusicsStore";
+import { memo } from "react";
 
 const BottomSheet = () => {
   const inset = useSafeAreaInsets();
@@ -16,12 +17,21 @@ const BottomSheet = () => {
   const setAllMusics = useAllMusics((state) => state.setAllMusics);
   const setCurrentMusic = useCurrentMusic((state) => state.setCurrentMusic);
   const theme = useThemeStore((state) => state.theme);
+  const favoriteMusics = useFavoritePlaylist((state) => state.favoriteMusics);
   const addToFavorites = useFavoritePlaylist((state) => state.addToFavorite);
+  const removeFromFavoriteMusic = useFavoritePlaylist(
+    (state) => state.removeFromFavoriteMusic,
+  );
   const bottomSheetContent = useCurrentMusic(
     (state) => state.bottomSheetContent,
   );
   const setBottomSheetContent = useCurrentMusic(
     (state) => state.setBottomSheetContent,
+  );
+  const isMusicInFavourites = favoriteMusics.some(
+    (item) =>
+      item.detail.title === bottomSheetContent.detail?.title &&
+      item.detail.artist === bottomSheetContent.detail?.artist,
   );
 
   const deleteMusicHandler = async () => {
@@ -57,11 +67,15 @@ const BottomSheet = () => {
       detail: bottomSheetContent!.detail!,
     });
   };
+  const removeFromFavoriteHandler = () => {
+    removeFromFavoriteMusic({
+      uri: bottomSheetContent!.uri!,
+      asset: bottomSheetContent!.asset!,
+      detail: bottomSheetContent!.detail!,
+    });
+  };
 
-  const activities = [
-    { title: "Delete", handler: deleteMusicHandler },
-    { title: "Add to favorites", handler: addToFavoriteHandler },
-  ];
+  const activities = [{ title: "Delete", handler: deleteMusicHandler }];
 
   return (
     <Modal
@@ -111,6 +125,46 @@ const BottomSheet = () => {
               </Text>
             </Pressable>
           ))}
+
+          {!isMusicInFavourites ? (
+            <Pressable
+              onPress={addToFavoriteHandler}
+              style={({ pressed }) => ({
+                padding: 14,
+                borderRadius: 10,
+                backgroundColor: pressed
+                  ? theme === "dark"
+                    ? "#232334"
+                    : "#f0f0f7"
+                  : "transparent",
+              })}
+            >
+              <Text
+                className={`${theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} text-lg font-Poppins-Medium`}
+              >
+                Add to favorites
+              </Text>
+            </Pressable>
+          ) : (
+            <Pressable
+              onPress={removeFromFavoriteHandler}
+              style={({ pressed }) => ({
+                padding: 14,
+                borderRadius: 10,
+                backgroundColor: pressed
+                  ? theme === "dark"
+                    ? "#232334"
+                    : "#f0f0f7"
+                  : "transparent",
+              })}
+            >
+              <Text
+                className={`${theme === "dark" ? "text-text-dark-primary" : "text-text-light-primary"} text-lg font-Poppins-Medium`}
+              >
+                Remove from favorites
+              </Text>
+            </Pressable>
+          )}
         </View>
       </View>
     </Modal>
