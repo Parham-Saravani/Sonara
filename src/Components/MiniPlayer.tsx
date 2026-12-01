@@ -5,13 +5,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import useAudioContext from "@/Hooks/useAudioContext";
 import useThemeStore from "@/Store/ThemeStore";
-import { memo } from "react";
 
 const MiniPlayer = () => {
   const currentMusic = useCurrentMusic((state) => state.currentMusic);
   const insest = useSafeAreaInsets();
   const router = useRouter();
-  const { player, playerStatus, moveToNextMusic } = useAudioContext();
+  const { player, playerStatus } = useAudioContext();
   const theme = useThemeStore((state) => state.theme);
 
   return (
@@ -96,7 +95,10 @@ const MiniPlayer = () => {
 
         <Pressable
           className="w-10 h-10 justify-center items-center"
-          onPress={moveToNextMusic}
+          onPress={() => {
+            player.next()
+            player.play()
+          }}
         >
           <SkipForward
             size={20}

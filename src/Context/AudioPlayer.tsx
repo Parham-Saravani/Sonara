@@ -1,10 +1,10 @@
 import { createContext, ReactNode, useEffect } from "react";
 import {
-  AudioPlayer,
-  AudioStatus,
+  AudioPlaylist,
+  AudioPlaylistStatus,
   setAudioModeAsync,
-  useAudioPlayer,
-  useAudioPlayerStatus,
+  useAudioPlaylist,
+  useAudioPlaylistStatus,
 } from "expo-audio";
 import useCurrentMusic from "@/Store/CurrentMusicStore";
 import { MusicType } from "@/Types/types";
@@ -12,11 +12,9 @@ import useAllMusics from "@/Store/AllMusicsStore";
 import createFile from "@/lib/utilities/createFile";
 
 type AudioPlayerContextType = {
-  player: AudioPlayer;
-  playerStatus: AudioStatus;
+  player: AudioPlaylist;
+  playerStatus: AudioPlaylistStatus;
   playMusicHander: ({ uri, detail }: MusicType) => void;
-  moveToPreviousMusic: () => void;
-  moveToNextMusic: () => void;
 };
 
 export const AudioPlayerContext = createContext<AudioPlayerContextType | null>(
@@ -26,81 +24,55 @@ export const AudioPlayerContext = createContext<AudioPlayerContextType | null>(
 const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
   const currentMusic = useCurrentMusic((state) => state.currentMusic);
   const setCurrentMusic = useCurrentMusic((state) => state.setCurrentMusic);
-  const player = useAudioPlayer();
-  const playerStatus = useAudioPlayerStatus(player);
   const allMusics = useAllMusics((state) => state.allMusics);
+  const allMusicsAddress = allMusics?.map((item) => item.uri);
+  const player = useAudioPlaylist({ sources: allMusicsAddress, loop: "all" });
+  const playerStatus = useAudioPlaylistStatus(player);
+
+  //! activate inBackgroundPlayer
+  useEffect(() => {
+    setAudioModeAsync({
+      playsInSilentMode: true,
+      shouldPlayInBackground: true,
+      interruptionMode: "doNotMix",
+    });
+  }, []);
 
   useEffect(() => {
-    if (playerStatus.didJustFinish) {
-      moveToNextMusic();
+    if (allMusics) {
+      setCurrentMusic(allMusics[playerStatus.currentIndex]);
     }
-  }, [playerStatus.didJustFinish]);
+  }, [playerStatus.currentIndex]);
 
   useEffect(() => {
     if (currentMusic) {
-      player.replace(currentMusic.uri);
-    }
-    (async () => {
-      await setAudioModeAsync({
-        playsInSilentMode: true,
-        shouldPlayInBackground: true,
-      });
-    })();
-  }, []);
-
-  const moveToPreviousMusic = () => {
-    const currentMusicIndex = allMusics?.findIndex(
-      (music) => music.uri === currentMusic?.uri,
-    );
-    const previousMusic = allMusics?.[currentMusicIndex! - 1];
-    if (previousMusic) {
-      playMusicHander({ ...previousMusic });
-    } else {
-      const lastMusic = allMusics?.[allMusics.length - 1];
-      playMusicHander({ ...lastMusic! });
-    }
-  };
-  const moveToNextMusic = () => {
-    const currentMusicIndex = allMusics?.findIndex(
-      (music) => music.uri === currentMusic?.uri,
-    );
-    const nextMusic = allMusics?.[currentMusicIndex! + 1];
-    if (nextMusic) {
-      playMusicHander({ ...nextMusic });
-    } else {
-      const firstMusic = allMusics?.[0];
-      playMusicHander({ ...firstMusic! });
-    }
-  };
-
-  const playMusicHander = ({ uri, detail, asset }: MusicType) => {
-    setCurrentMusic({ uri, detail, asset });
-    player.replace(uri);
-    player.play();
-  };
-
-  useEffect(() => {
-    (async () => {
-      if (currentMusic) {
+      (async () => {
         const coverUri = await createFile(currentMusic?.detail.coverArt!);
         player.setActiveForLockScreen(true, {
           title: currentMusic?.detail.title,
           artist: currentMusic?.detail.artist,
           artworkUrl: coverUri,
         });
-      }
-    })();
+      })();
+    }
   }, [currentMusic]);
 
-  const createLockScreenPlayer = () => {};
+  const playMusicHander = ({ uri, detail, asset }: MusicType) => {
+    setCurrentMusic({ uri, detail, asset });
+    const musicIndex = allMusics?.findIndex((item) => item.uri === uri);
+    console.log(musicIndex);
+    if (musicIndex !== -1) {
+      player.skipTo(musicIndex!);
+      player.play();
+    }
+  };
+
   return (
     <AudioPlayerContext.Provider
       value={{
         player,
         playerStatus,
         playMusicHander,
-        moveToPreviousMusic,
-        moveToNextMusic,
       }}
     >
       {children}
