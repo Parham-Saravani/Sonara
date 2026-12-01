@@ -9,7 +9,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 const _layout = () => {
   const insets = useSafeAreaInsets();
   const theme = useThemeStore((state) => state.theme);
-
   return (
     <>
       <Tabs

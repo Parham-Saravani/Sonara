@@ -1,10 +1,10 @@
 import { createContext, ReactNode, useEffect } from "react";
 import {
-  AudioPlayer,
-  AudioStatus,
+  AudioPlaylist,
+  AudioPlaylistStatus,
   setAudioModeAsync,
-  useAudioPlayer,
-  useAudioPlayerStatus,
+  useAudioPlaylist,
+  useAudioPlaylistStatus,
 } from "expo-audio";
 import useCurrentMusic from "@/Store/CurrentMusicStore";
 import { MusicType } from "@/Types/types";
@@ -12,8 +12,8 @@ import useAllMusics from "@/Store/AllMusicsStore";
 import createFile from "@/lib/utilities/createFile";
 
 type AudioPlayerContextType = {
-  player: AudioPlayer;
-  playerStatus: AudioStatus;
+  player: AudioPlaylist;
+  playerStatus: AudioPlaylistStatus;
   playMusicHander: ({ uri, detail }: MusicType) => void;
   moveToPreviousMusic: () => void;
   moveToNextMusic: () => void;
@@ -26,26 +26,28 @@ export const AudioPlayerContext = createContext<AudioPlayerContextType | null>(
 const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
   const currentMusic = useCurrentMusic((state) => state.currentMusic);
   const setCurrentMusic = useCurrentMusic((state) => state.setCurrentMusic);
-  const player = useAudioPlayer();
-  const playerStatus = useAudioPlayerStatus(player);
+
   const allMusics = useAllMusics((state) => state.allMusics);
+  const allMusicsAddress = allMusics?.map((item) => item.uri);
+  const player = useAudioPlaylist({
+    sources: allMusicsAddress,
+    loop: "all",
+  });
+  const playerStatus = useAudioPlaylistStatus(player);
 
   useEffect(() => {
-    if (playerStatus.didJustFinish) {
-      moveToNextMusic();
+    if (allMusics) {
+      setCurrentMusic({ ...allMusics[playerStatus.currentIndex] });
     }
-  }, [playerStatus.didJustFinish]);
+  }, [playerStatus.currentIndex]);
 
+  //! activate inBackground audio playing
   useEffect(() => {
-    if (currentMusic) {
-      player.replace(currentMusic.uri);
-    }
-    (async () => {
-      await setAudioModeAsync({
-        playsInSilentMode: true,
-        shouldPlayInBackground: true,
-      });
-    })();
+    setAudioModeAsync({
+      playsInSilentMode: true,
+      shouldPlayInBackground: true,
+      interruptionMode: "doNotMix",
+    });
   }, []);
 
   const moveToPreviousMusic = () => {
@@ -75,8 +77,11 @@ const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
 
   const playMusicHander = ({ uri, detail, asset }: MusicType) => {
     setCurrentMusic({ uri, detail, asset });
-    player.replace(uri);
-    player.play();
+    const musicIndex = allMusics?.findIndex((item) => item.uri === uri);
+    if (musicIndex) {
+      player.skipTo(musicIndex);
+      player.play();
+    }
   };
 
   useEffect(() => {
@@ -84,15 +89,14 @@ const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
       if (currentMusic) {
         const coverUri = await createFile(currentMusic?.detail.coverArt!);
         player.setActiveForLockScreen(true, {
-          title: currentMusic?.detail.title,
-          artist: currentMusic?.detail.artist,
+          title: currentMusic.detail.title  || "Unknown",
+          artist: currentMusic.detail.artist || "Unknown",
           artworkUrl: coverUri,
         });
       }
     })();
   }, [currentMusic]);
 
-  const createLockScreenPlayer = () => {};
   return (
     <AudioPlayerContext.Provider
       value={{

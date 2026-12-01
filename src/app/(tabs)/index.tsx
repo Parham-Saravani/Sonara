@@ -34,7 +34,6 @@ export default function Index() {
       </PageHeader>
 
       <Search setMusics={setMusics} />
-      {/* <QuickAccess /> */}
       <MusicContainer musics={musics} />
     </SafeAreaView>
   );

@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import useAudioContext from "@/Hooks/useAudioContext";
 import useThemeStore from "@/Store/ThemeStore";
-import { memo } from "react";
+import { memo, useEffect } from "react";
 
 const MiniPlayer = () => {
   const currentMusic = useCurrentMusic((state) => state.currentMusic);

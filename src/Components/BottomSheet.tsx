@@ -7,7 +7,7 @@ import useCurrentMusic from "@/Store/CurrentMusicStore";
 import useThemeStore from "@/Store/ThemeStore";
 import useFavoritePlaylist from "@/Store/FavoritePlaylistStore";
 import useAllMusics from "@/Store/AllMusicsStore";
-import { memo } from "react";
+import { useEffect } from "react";
 
 const BottomSheet = () => {
   const inset = useSafeAreaInsets();
@@ -15,10 +15,12 @@ const BottomSheet = () => {
   const { player } = useAudioContext();
   const currentMusic = useCurrentMusic((state) => state.currentMusic);
   const setAllMusics = useAllMusics((state) => state.setAllMusics);
+  const allMusics = useAllMusics((state) => state.allMusics);
   const setCurrentMusic = useCurrentMusic((state) => state.setCurrentMusic);
   const theme = useThemeStore((state) => state.theme);
   const favoriteMusics = useFavoritePlaylist((state) => state.favoriteMusics);
   const addToFavorites = useFavoritePlaylist((state) => state.addToFavorite);
+
   const removeFromFavoriteMusic = useFavoritePlaylist(
     (state) => state.removeFromFavoriteMusic,
   );
@@ -42,14 +44,16 @@ const BottomSheet = () => {
           player.pause();
         }
         await MediaLibrary.Asset.delete([bottomSheetContent!.asset]);
+        const songs = allMusics?.filter(
+          (item) => item.uri !== bottomSheetContent.uri,
+        );
+        setAllMusics(songs!);
         setBottomSheetContent({
           detail: null,
           uri: null,
           asset: null,
           isModalVisible: false,
         });
-        const songs = await takeMusics();
-        setAllMusics(songs);
       } catch (error) {
         setBottomSheetContent({
           detail: null,

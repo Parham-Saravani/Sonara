@@ -1,5 +1,6 @@
 import Music from "@/Components/Music";
 import PageHeader from "@/Components/PageHeader";
+import QuickAccess from "@/Components/QuickAccess";
 import useFavoritePlaylist from "@/Store/FavoritePlaylistStore";
 import useThemeStore from "@/Store/ThemeStore";
 import { PackageOpen } from "lucide-react-native";
@@ -24,6 +25,9 @@ const favorite = () => {
           Favorites
         </Text>
       </PageHeader>
+
+      <QuickAccess />
+
       {favoriteMusics.length !== 0 ? (
         <FlatList
           showsVerticalScrollIndicator={false}
@@ -36,7 +40,11 @@ const favorite = () => {
         ></FlatList>
       ) : (
         <View className="items-center justify-center flex-1 w-full">
-          <PackageOpen size={110} color={theme === "dark" ? "#454451" : "black"} strokeWidth={1.2}/>
+          <PackageOpen
+            size={110}
+            color={theme === "dark" ? "#454451" : "black"}
+            strokeWidth={1.2}
+          />
           <Text
             className={`${theme === "dark" ? "text-text-dark-secondary" : "text-text-light-secondary"} text-xl mt-5`}
           >

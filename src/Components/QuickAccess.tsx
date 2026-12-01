@@ -16,9 +16,9 @@ const QuickAccess = () => {
     <View className="flex-row mt-6">
       <Pressable
         onPress={playFirstMusic}
-        className="bg-gradieng-primary w-full h-14 rounded-xl justify-center items-center"
+        className="bg-gradient-primary w-full h-14 rounded-xl justify-center items-center"
       >
-        <Text className="text-text-primary text-xl font-semibold">
+        <Text className="text-text-dark-primary text-xl font-semibold">
           Play All
         </Text>
       </Pressable>
