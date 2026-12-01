@@ -12,7 +12,6 @@ function useAudioContext() {
     playMusicHander: context.playMusicHander,
     moveToPreviousMusic: context.moveToPreviousMusic,
     moveToNextMusic: context.moveToNextMusic,
-    createLockScreenPlayer: context.createLockScreenPlayer,
   };
 }
 
