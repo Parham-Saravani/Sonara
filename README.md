@@ -25,8 +25,12 @@ It allows users to browse audio files stored on their devices, explore music met
 ## 📷 Screenshots
 
 <div align="center">
-  <img src="Images/Home.jpg" width="48%" alt="Sonara Home" />
-  <img src="Images/Player.jpg" width="48%" alt="Sonara Player" />
+  <img src="Images/home-light.jpg" width="16%" alt="Sonara Home" />
+  <img src="Images/home-dark.jpg" width="16%" alt="Sonara Home" />
+  <img src="Images/favorites.jpg" width="16%" alt="Sonara Player" />
+  <img src="Images/settings.jpg" width="16%" alt="Sonara Player" />
+  <img src="Images/player-dark.jpg" width="16%" alt="Sonara Player" />
+  <img src="Images/player-light.jpg" width="16%" alt="Sonara Player" />
 </div>
 
 ---
